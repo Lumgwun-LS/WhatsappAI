@@ -19,8 +19,8 @@ interface WhatsAppRepository {
     suspend fun sendTemplate(orgId: String, conversationId: String, templateId: String, params: List<String>): Result<Message>
     suspend fun getTemplates(orgId: String): Result<List<MessageTemplate>>
     
-    // Instant Verified Customer Profile Lookup by Phone Number
-    suspend fun lookupVerifiedCustomerByPhone(phoneNumber: String): Result<VerifiedCustomerProfile?>
+    // Zero-Cost Internal Backend User/Organization Lookup by Phone Number & Redis Cache
+    suspend fun lookupInternalBackendUserOrOrgByPhone(phoneNumber: String): Result<VerifiedCustomerProfile?>
     
     // Intelligent Human Handoff & Auto-reply Pause
     suspend fun pauseAiAutoReply(conversationId: String): Result<Boolean>

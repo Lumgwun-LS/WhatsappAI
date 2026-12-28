@@ -139,7 +139,7 @@ fun LiveConversationsTab() {
                     ) {
                         Column {
                             Text("Customer: Chidi Okafor (+234 801 234 5678)", fontWeight = FontWeight.Bold)
-                            Text("Identity: NIN/QoreID Verified • Awajimaa VIP Customer", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                            Text("Identity: Linked Awajimaa Backend User (Zero External API Cost)", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                         }
                         Surface(
                             color = if (isAiPaused) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.tertiaryContainer,

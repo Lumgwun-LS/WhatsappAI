@@ -125,12 +125,14 @@ data class Contact(
 data class VerifiedCustomerProfile(
     val phoneNumber: String,
     val verifiedFullName: String,
-    val isIdentityVerified: Boolean = true, // Verified via NIN / QoreID / Clerk User Registry
-    val verificationSource: String = "Awajimaa User Registry (NIN/QoreID)",
+    val isLinkedToAwajimaaUser: Boolean = true,      // Zero-cost internal DB lookup against users table
+    val isLinkedToOrganization: Boolean = false,   // Zero-cost internal DB lookup against organizations table
+    val linkedOrganizationName: String? = null,
+    val verificationSource: String = "Awajimaa Internal Database & Redis Cache (Zero External Cost)",
     val email: String? = null,
     val avatarUrl: String? = null,
-    val loyaltyTier: String = "VIP",
-    val activeOrdersCount: Int = 1
+    val loyaltyTier: String = "REGULAR",
+    val activeOrdersCount: Int = 0
 )
 
 @Serializable
