@@ -334,6 +334,7 @@ fun SocialMediaKnowledgeArea() {
             }
         }
     }
+}
 
 @Composable
 fun DocumentsKnowledgeArea() {
@@ -565,7 +566,7 @@ fun TestSimulatorTab() {
 
                     LazyColumn(modifier = Modifier.height(350.dp)) {
                         items(messages) { (sender, text) ->
-                            ChatBubble(sender, text, sender == "AI Agent")
+                            ChatBubble(sender, text, sender == "Une AI")
                         }
                     }
                 }
@@ -589,7 +590,7 @@ fun TestSimulatorTab() {
                                 else -> 
                                     "Thank you for contacting BrightTech Electronics! Our office is currently closed, but I am here to help you with products and orders."
                             }
-                            messages = messages + Pair("Customer (You)", userMsg) + Pair("AI Agent", response)
+                            messages = messages + Pair("Customer (You)", userMsg) + Pair("Une AI", response)
                             inputText = ""
                         }
                     }) {
@@ -663,24 +664,6 @@ fun AgentToolsTab() {
                     Divider()
                 }
             }
-        }
-    }
-}
-
-@Composable
-fun ChatBubble(sender: String, message: String, isAi: Boolean) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        horizontalAlignment = if (isAi) Alignment.Start else Alignment.End
-    ) {
-        Text(sender, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
-        Surface(
-            color = if (isAi) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer,
-            shape = RoundedCornerShape(12.dp)
-        ) {
-            Text(message, modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

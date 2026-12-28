@@ -143,7 +143,7 @@ fun LiveConversationsTab() {
                             shape = RoundedCornerShape(16.dp)
                         ) {
                             Text(
-                                if (isAiPaused) "Human Takeover Active (AI Auto-Reply Paused)" else "AI Sales Assistant (After-Hours Active)",
+                                if (isAiPaused) "Human Takeover Active (AI Auto-Reply Paused)" else "Une AI Sales Assistant (After-Hours Active)",
                                 style = MaterialTheme.typography.labelSmall,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                                 color = if (isAiPaused) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onTertiaryContainer
@@ -154,11 +154,11 @@ fun LiveConversationsTab() {
                     
                     // Messages Timeline
                     ChatBubble("Customer", "Good evening. Do you sell Samsung televisions?", false)
-                    ChatBubble("AI Agent", "Good evening! Welcome to BrightTech Electronics. Yes, we sell Samsung televisions. Are you looking for a particular screen size or budget?", true)
+                    ChatBubble("Une AI", "Good evening! Welcome to BrightTech Electronics. Yes, we sell Samsung televisions. Are you looking for a particular screen size or budget?", true)
                     ChatBubble("Customer", "Do you have a 55-inch smart TV?", false)
-                    ChatBubble("AI Agent", "Yes! We currently have the Samsung 55-inch Smart TV listed for ₦485,000. Would you like me to generate an order and provide a secure payment link?", true)
+                    ChatBubble("Une AI", "Yes! We currently have the Samsung 55-inch Smart TV listed for ₦485,000. Would you like me to generate an order and provide a secure payment link?", true)
                     ChatBubble("Customer", "Can I pay now and collect tomorrow?", false)
-                    ChatBubble("AI Agent", "Certainly! Our office opens tomorrow at 8:00 AM. Here is your order link: https://pay.brighttech.example.com/order/904812", true)
+                    ChatBubble("Une AI", "Certainly! Our office opens tomorrow at 8:00 AM. Here is your order link: https://pay.brighttech.example.com/order/904812", true)
                 }
 
                 Column {
@@ -170,7 +170,7 @@ fun LiveConversationsTab() {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         TextButton(onClick = { isAiPaused = !isAiPaused }) {
-                            Text(if (isAiPaused) "Release Chat Back to AI" else "Pause AI & Take Over Manually")
+                            Text(if (isAiPaused) "Release Chat Back to Une AI" else "Pause Une AI & Take Over Manually")
                         }
                     }
 
@@ -188,24 +188,6 @@ fun LiveConversationsTab() {
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-fun ChatBubble(sender: String, message: String, isAi: Boolean) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        horizontalAlignment = if (isAi) Alignment.Start else Alignment.End
-    ) {
-        Text(sender, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
-        Surface(
-            color = if (isAi) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer,
-            shape = RoundedCornerShape(12.dp)
-        ) {
-            Text(message, modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
@@ -250,9 +232,6 @@ fun HumanHandoffTicketsTab() {
             }
         }
     }
-            }
-        }
-    }
 }
 
 @Composable
@@ -277,7 +256,7 @@ fun PhoneNumbersTab() {
                 Spacer(modifier = Modifier.height(12.dp))
                 Divider()
                 Spacer(modifier = Modifier.height(12.dp))
-                
+
                 Text("Meta Marketing API & Lead Generation Integration:", fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(6.dp))
                 Text("• Capture & Manage Ad Leads: Automatic Une AI WhatsApp outreach on Click-to-WhatsApp ad leads", style = MaterialTheme.typography.bodySmall)
