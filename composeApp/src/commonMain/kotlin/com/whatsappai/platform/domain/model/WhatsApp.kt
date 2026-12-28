@@ -125,10 +125,13 @@ data class Contact(
 data class VerifiedCustomerProfile(
     val phoneNumber: String,
     val verifiedFullName: String,
-    val isLinkedToAwajimaaUser: Boolean = true,      // Zero-cost internal DB lookup against users table
-    val isLinkedToOrganization: Boolean = false,   // Zero-cost internal DB lookup against organizations table
+    val isFoundInLocalRoomDb: Boolean = true,        // Level 1: Local Room/SQLite Database (Works 100% Offline)
+    val isFoundInRedisCache: Boolean = false,       // Level 2: Server Redis Memory Cache (<1ms)
+    val isFoundInCentralPostgresDb: Boolean = false, // Level 3: Central Spring Boot PostgreSQL Query
+    val isLinkedToAwajimaaUser: Boolean = true,
+    val isLinkedToOrganization: Boolean = false,
     val linkedOrganizationName: String? = null,
-    val verificationSource: String = "Awajimaa Internal Database & Redis Cache (Zero External Cost)",
+    val verificationSource: String = "3-Tiered Offline-First (Room/SQLite -> Redis -> PostgreSQL)",
     val email: String? = null,
     val avatarUrl: String? = null,
     val loyaltyTier: String = "REGULAR",
