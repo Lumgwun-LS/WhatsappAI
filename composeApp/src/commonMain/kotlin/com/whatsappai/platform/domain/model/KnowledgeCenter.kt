@@ -22,6 +22,23 @@ enum class SocialCommentAction {
 }
 
 @Serializable
+data class Attachment(
+    val attachmentId: String,
+    val fileName: String,
+    val contentType: String, // application/pdf, image/png, video/mp4, image/jpeg
+    val userId: String? = null,
+    val orgId: String,
+    val filePath: String? = null,
+    val url: String? = null,
+    val status: String = "UPLOADED", // UPLOADED, PROCESSING_RAG, INDEXED, FAILED
+    val isSync: Boolean = true,
+    val ragVectorChunkCount: Int = 0,
+    val extractedText: String? = null,
+    val category: String = "DOCUMENT", // FLYER, BROCHURE, PRICE_LIST, SPECIFICATIONS, POLICY
+    val dateTime: String
+)
+
+@Serializable
 data class WebsiteKnowledgeConfig(
     val id: String,
     val organizationId: String,

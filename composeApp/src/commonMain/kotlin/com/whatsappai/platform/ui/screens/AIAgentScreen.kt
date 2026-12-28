@@ -331,19 +331,107 @@ fun SocialMediaKnowledgeArea() {
 
 @Composable
 fun DocumentsKnowledgeArea() {
+    var showUploadBS by remember { mutableStateOf(false) }
+    var selectedSliderAttachment by remember { mutableStateOf<String?>(null) }
+
     Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
         Column(modifier = Modifier.padding(20.dp)) {
-            Text("C. Document & Flyer Knowledge (OCR)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Spacer(modifier = Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = {}) { Text("+ Upload PDF / Specs") }
-                OutlinedButton(onClick = {}) { Text("+ Upload Flyer Image (OCR)") }
-                OutlinedButton(onClick = {}) { Text("+ Price List / Brochure") }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text("C. Document & Flyer Knowledge (RAG Vector Store)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text("Integrates with AwaHub Attachment, UploadAttachmentsBS & AttachmentSlider", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                }
+                Button(onClick = { showUploadBS = true }) {
+                    Text("+ Upload Attachment (UploadAttachmentsBS)")
+                }
             }
+
             Spacer(modifier = Modifier.height(16.dp))
-            Text("• BrightTech_Warranty_Policy.pdf (Processed - 12 Chunks)")
-            Text("• Dec_2026_Promotional_Flyer.png (Vision OCR Extracted - 6 Chunks)")
+
+            // Attachment Items List
+            LazyColumn(modifier = Modifier.height(260.dp)) {
+                items(
+                    listOf(
+                        Triple("BrightTech_Warranty_Policy.pdf", "application/pdf • 2.4 MB", "Indexed to pgvector (12 Chunks)"),
+                        Triple("Dec_2026_Promotional_Flyer.png", "image/png • Flyer Vision OCR", "Indexed to pgvector (6 Chunks)"),
+                        Triple("Product_Price_List_2026.xlsx", "application/vnd.ms-excel", "Indexed to pgvector (18 Chunks)"),
+                        Triple("Store_Demonstration_Video.mp4", "video/mp4 • Audio Transcription", "Indexed to pgvector (34 Chunks)")
+                    )
+                ) { (fileName, typeInfo, ragStatus) ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(fileName, fontWeight = FontWeight.SemiBold)
+                            Text("$typeInfo | $ragStatus", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                        }
+                        OutlinedButton(onClick = { selectedSliderAttachment = fileName }) {
+                            Text("View in AttachmentSlider")
+                        }
+                    }
+                    Divider()
+                }
+            }
         }
+    }
+
+    // Modal Bottom Sheet Simulation for UploadAttachmentsBS
+    if (showUploadBS) {
+        AlertDialog(
+            onDismissRequest = { showUploadBS = false },
+            title = { Text("UploadAttachmentsBS (Picker)", fontWeight = FontWeight.Bold) },
+            text = {
+                Column {
+                    Text("Select source to attach & train RAG vector model:")
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Button(onClick = { showUploadBS = false }, modifier = Modifier.fillMaxWidth()) { Text("📄 Select PDF / Word Document") }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedButton(onClick = { showUploadBS = false }, modifier = Modifier.fillMaxWidth()) { Text("📸 Camera / Gallery Flyer (Vision OCR)") }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedButton(onClick = { showUploadBS = false }, modifier = Modifier.fillMaxWidth()) { Text("🛒 Price List / Product Catalog Sheet") }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(onClick = { showUploadBS = false }) { Text("Cancel") }
+            }
+        )
+    }
+
+    // AttachmentSlider Preview Modal
+    selectedSliderAttachment?.let { attachmentName ->
+        AlertDialog(
+            onDismissRequest = { selectedSliderAttachment = null },
+            title = { Text("AttachmentSliderAct: $attachmentName", fontWeight = FontWeight.Bold) },
+            text = {
+                Column {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(180.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text("Previewing $attachmentName (Media Slider Active)")
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text("OCR Extracted Vector Chunks: Clean text, prices & product specs parsed successfully.")
+                }
+            },
+            confirmButton = {
+                Button(onClick = { selectedSliderAttachment = null }) { Text("Close Slider") }
+            }
+        )
     }
 }
 
