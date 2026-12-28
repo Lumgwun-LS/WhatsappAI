@@ -54,6 +54,17 @@ enum class ProcessingStatus {
 }
 
 @Serializable
+enum class AgentToolCategory {
+    AUTH_OTP,             // Sign Up/In verification & WhatsApp OTP dispatch
+    NOTIFICATIONS_INBOX,  // Reminders for Appointments, Pending Payments, UserInBoxAct unread messages
+    MEETINGS_CALENDAR,    // Meeting creation & scheduling in MeetingTab
+    TASKS_BIZ_BOOK,       // Task management & Digital Biz Book entries
+    TAXI_LOGISTICS,       // Taxi booking & parcel dispatch requests
+    PROPERTY_REAL_ESTATE, // Property listing search, filter by location/budget & schedule tours
+    ORGANIZATION_SUITE    // CRM, Support Desk, Payment Links & Telephony/WebRTC escalation
+}
+
+@Serializable
 data class AIAgent(
     val id: String,
     val organizationId: String,
@@ -116,6 +127,7 @@ data class AgentTool(
     val agentId: String,
     val organizationId: String,
     val toolName: String, // e.g. "check_inventory", "create_payment_link", "schedule_booking"
+    val category: AgentToolCategory = AgentToolCategory.ORGANIZATION_SUITE,
     val description: String,
     val apiEndpoint: String,
     val httpMethod: String = "POST",

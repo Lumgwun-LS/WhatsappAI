@@ -51,6 +51,9 @@ fun AIAgentScreen() {
             Tab(selected = mainTab == 2, onClick = { mainTab = 2 }) {
                 Text("Test AI Agent Simulator", modifier = Modifier.padding(12.dp))
             }
+            Tab(selected = mainTab == 3, onClick = { mainTab = 3 }) {
+                Text("AwaHub Integration Tools", modifier = Modifier.padding(12.dp))
+            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -59,6 +62,7 @@ fun AIAgentScreen() {
             0 -> ConfigurationPanelTab()
             1 -> KnowledgeCenterTab()
             2 -> TestSimulatorTab()
+            3 -> AgentToolsTab()
         }
     }
 }
@@ -607,6 +611,55 @@ fun TestSimulatorTab() {
                 Text("• Knowledge Chunks Retrieved: ProductCatalogItem #55-TV", style = MaterialTheme.typography.bodySmall)
                 Text("• Tool Invoked: check_inventory()", style = MaterialTheme.typography.bodySmall)
                 Text("• Latency: 420 ms", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// TAB 4: AWAHUB INTEGRATION TOOLS & FUNCTION CALLING SUITE
+// ---------------------------------------------------------------------------
+@Composable
+fun AgentToolsTab() {
+    Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Text("AwaHub Integration Tools & AI Function Calling Suite", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                "Configured AI Agent Tools connecting the Conversational Engine to AwaHubApp & Spring Boot Microservices:",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+
+            LazyColumn(modifier = Modifier.height(420.dp)) {
+                items(
+                    listOf(
+                        Triple("1. User Auth & Login System (Clerk SSO)", "Tool: verify_user_session() & send_whatsapp_otp() -> Syncs with user-service & AuthController", "ACTIVE"),
+                        Triple("2. Proactive Reminders & UserInBoxAct", "Tool: push_inbox_reminder() -> Sends appointment alerts, pending payment links & unread message notifications", "ACTIVE"),
+                        Triple("3. Meetings & MeetingTab Calendar", "Tool: create_meeting() & manage_schedule() -> Schedules & reschedules appointments directly in MeetingTab", "ACTIVE"),
+                        Triple("4. Tasks, Digital Biz Book & Taxi Bookings", "Tool: update_biz_book() & book_taxi_ride() -> Manages daily tasks, business logs & logistics rides", "ACTIVE"),
+                        Triple("5. Property Search Platform (Real Estate)", "Tool: search_property_listings() -> Filters by location, budget, specs & schedules physical/virtual tours", "ACTIVE"),
+                        Triple("6. Organization CRM & Support Desk", "Tool: log_support_ticket() -> Creates tickets on human handoff, pauses AI auto-reply & assigns staff", "ACTIVE"),
+                        Triple("7. Payment System & Receipt Generation", "Tool: generate_payment_link() -> Creates Stripe/Paystack/Flutterwave link & sends verified PDF receipt", "ACTIVE"),
+                        Triple("8. Telephony & Voice AI Escalation", "Tool: initiate_voice_call() -> Escalates to Twilio / LiveKit / WebRTC telephony provider for voice assistance", "ACTIVE")
+                    )
+                ) { (title, desc, status) ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(title, fontWeight = FontWeight.Bold)
+                            Text(desc, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                        }
+                        Switch(checked = status == "ACTIVE", onCheckedChange = {})
+                    }
+                    Divider()
+                }
             }
         }
     }
