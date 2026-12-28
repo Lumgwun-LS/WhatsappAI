@@ -117,12 +117,17 @@ data class OrganizationMember(
 data class Subscription(
     val id: String,
     val organizationId: String,
-    val tier: SubscriptionTier,
-    val status: SubscriptionStatus,
-    val monthlyQuotaMessages: Long,
-    val usedMessagesThisMonth: Long,
-    val activeAgentsQuota: Int,
-    val activeAgentsCount: Int,
+    val tier: SubscriptionTier = SubscriptionTier.BUSINESS,
+    val status: SubscriptionStatus = SubscriptionStatus.ACTIVE,
+    val totalAiCredits: Long = 100000,
+    val remainingAiCredits: Long = 87060,
+    val usedAiCreditsThisMonth: Long = 12940,
+    val autoRechargeEnabled: Boolean = true,
+    val autoRechargeThreshold: Long = 500,
+    val monthlyQuotaMessages: Long = 50000,
+    val usedMessagesThisMonth: Long = 12940,
+    val activeAgentsQuota: Int = 5,
+    val activeAgentsCount: Int = 4,
     val currentPeriodStart: String,
     val currentPeriodEnd: String
 )
