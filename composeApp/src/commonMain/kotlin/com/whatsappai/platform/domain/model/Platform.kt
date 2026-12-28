@@ -57,6 +57,10 @@ data class Organization(
     val slug: String,
     val logoUrl: String? = null,
     val ownerId: String,
+    val isWhiteLabelAgencyEnabled: Boolean = false, // White Label Agency Portal (BotSailor Reseller feature)
+    val customDomain: String? = null,
+    val brandName: String? = null,
+    val brandLogoUrl: String? = null,
     val createdAt: String,
     val updatedAt: String
 )
