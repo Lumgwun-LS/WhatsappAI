@@ -1,14 +1,15 @@
-name: WhatsappAI CI/CD Pipeline
+name: WhatsappAI CI/CD Build & Test
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ "main", "master" ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ "main", "master" ]
+  workflow_dispatch:
 
 jobs:
   build-and-test:
-    name: Build Compose Multiplatform & Run Tests
+    name: Build Compose Multiplatform & Generate Artifacts
     runs-on: ubuntu-latest
 
     steps:
@@ -24,26 +25,26 @@ jobs:
       - name: Setup Gradle Cache
         uses: gradle/actions/setup-gradle@v3
 
-      - name: Grant Execute Permissions for Gradlew
+      - name: Grant Execute Permission for Gradlew
         run: chmod +x gradlew
 
       - name: Build Android APK
-        run: ./gradlew :composeApp:assembleDebug
+        run: ./gradlew :composeApp:assembleDebug --stacktrace
 
       - name: Build WasmJs Web Distribution
-        run: ./gradlew :composeApp:wasmJsBrowserDistribution
+        run: ./gradlew :composeApp:wasmJsBrowserDistribution --stacktrace
 
       - name: Build Desktop Package
-        run: ./gradlew :composeApp:packageDistributionForCurrentOS
+        run: ./gradlew :composeApp:packageDistributionForCurrentOS --stacktrace
 
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: whatsapp-ai-android-debug
+          name: whatsapp-ai-android-debug-apk
           path: composeApp/build/outputs/apk/debug/*.apk
 
       - name: Upload Web WasmJs Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: whatsapp-ai-web-wasmjs
+          name: whatsapp-ai-web-wasmjs-dist
           path: composeApp/build/dist/wasmJs/productionExecutable/
