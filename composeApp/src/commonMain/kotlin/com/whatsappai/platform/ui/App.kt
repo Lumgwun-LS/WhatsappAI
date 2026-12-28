@@ -58,13 +58,13 @@ fun App() {
                                 .padding(20.dp)
                         ) {
                             Text(
-                                text = "WhatsApp AI",
+                                text = "Une AI",
                                 style = MaterialTheme.typography.headlineSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                text = "Automation Platform",
+                                text = "Business Automation Platform",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                                 modifier = Modifier.padding(bottom = 24.dp)

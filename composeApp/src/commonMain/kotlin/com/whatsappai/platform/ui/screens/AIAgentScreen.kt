@@ -91,7 +91,7 @@ fun ConfigurationPanelTab() {
                     Spacer(modifier = Modifier.height(16.dp))
 
                     OutlinedTextField(
-                        value = "BrightTech Assistant",
+                        value = "Une AI",
                         onValueChange = {},
                         label = { Text("Agent Name") },
                         modifier = Modifier.fillMaxWidth()
@@ -99,7 +99,7 @@ fun ConfigurationPanelTab() {
                     Spacer(modifier = Modifier.height(12.dp))
 
                     OutlinedTextField(
-                        value = "Friendly and professional",
+                        value = "Friendly, intelligent, and professional",
                         onValueChange = {},
                         label = { Text("Personality & Tone") },
                         modifier = Modifier.fillMaxWidth()
@@ -525,7 +525,7 @@ fun TestSimulatorTab() {
     var messages by remember {
         mutableStateOf(
             listOf(
-                Pair("AI Agent", "Good evening! Welcome to BrightTech Electronics simulator. How can I assist you today?"),
+                Pair("Une AI", "Good evening! I am Une AI, your intelligent business assistant. How can I assist you today?"),
             )
         )
     }

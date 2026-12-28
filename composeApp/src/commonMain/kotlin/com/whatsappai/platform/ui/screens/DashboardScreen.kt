@@ -27,12 +27,12 @@ fun DashboardScreen() {
         ) {
             Column {
                 Text(
-                    text = "AwaHub Organization Marketing System",
+                    text = "Une AI Engine — AwaHub Platform",
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "WhatsApp AI Sales Engine, Knowledge Base (RAG) & Multi-Channel Marketing Suite",
+                    text = "Une AI WhatsApp Engine, Knowledge Base (RAG) & Multi-Channel Marketing Suite",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                 )
