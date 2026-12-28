@@ -193,6 +193,24 @@ fun LiveConversationsTab() {
 }
 
 @Composable
+fun ChatBubble(sender: String, message: String, isAi: Boolean) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        horizontalAlignment = if (isAi) Alignment.Start else Alignment.End
+    ) {
+        Text(sender, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
+        Surface(
+            color = if (isAi) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer,
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Text(message, modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+@Composable
 fun HumanHandoffTicketsTab() {
     Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
         Column(modifier = Modifier.padding(20.dp)) {
