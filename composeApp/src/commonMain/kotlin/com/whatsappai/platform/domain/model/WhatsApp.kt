@@ -39,9 +39,9 @@ enum class TemplateCategory {
 
 @Serializable
 data class MetaAppConfig(
-    val metaAppId: String = "1001786425162118", // Awajimaa App Published Meta App ID
+    val faceBookAppId: String = "FaceBook_App_ID", // Loaded from gradle.properties (FaceBook_App_ID)
+    val faceBookAppToken: String? = "FaceBook_App_Token", // Loaded from gradle.properties (FaceBook_App_Token)
     val appName: String = "Awajimaa App",
-    val systemUserAccessToken: String? = null,
     val webhookVerifyToken: String = "awajimaa_whatsapp_webhook_secret_2026",
     val isMarketingApiLeadCaptureEnabled: Boolean = true, // Capture & manage ad leads with Marketing API
     val isMetaAdsManagerEnabled: Boolean = true,          // Create & manage ads with Marketing API

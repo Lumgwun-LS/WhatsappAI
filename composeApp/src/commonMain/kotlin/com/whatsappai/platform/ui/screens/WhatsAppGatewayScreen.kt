@@ -250,7 +250,7 @@ fun PhoneNumbersTab() {
                 ) {
                     Column {
                         Text("Meta Developer App Configuration", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        Text("App Name: Awajimaa App • App ID: 1001786425162118 • Status: PUBLISHED", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                        Text("App Name: Awajimaa App • App ID: [Configured via FaceBook_App_ID] • Token: [Loaded via FaceBook_App_Token]", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                     }
                     Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = RoundedCornerShape(16.dp)) {
                         Text("Meta Verified & Live", style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
