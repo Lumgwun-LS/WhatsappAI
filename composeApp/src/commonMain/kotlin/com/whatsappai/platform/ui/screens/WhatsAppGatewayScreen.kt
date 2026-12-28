@@ -137,7 +137,10 @@ fun LiveConversationsTab() {
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Conversation: Chidi Okafor (+234 801 234 5678)", fontWeight = FontWeight.Bold)
+                        Column {
+                            Text("Customer: Chidi Okafor (+234 801 234 5678)", fontWeight = FontWeight.Bold)
+                            Text("Identity: NIN/QoreID Verified • Awajimaa VIP Customer", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                        }
                         Surface(
                             color = if (isAiPaused) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.tertiaryContainer,
                             shape = RoundedCornerShape(16.dp)
@@ -152,11 +155,11 @@ fun LiveConversationsTab() {
                     }
                     Divider(modifier = Modifier.padding(vertical = 12.dp))
                     
-                    // Messages Timeline
-                    ChatBubble("Customer", "Good evening. Do you sell Samsung televisions?", false)
-                    ChatBubble("Une AI", "Good evening! Welcome to BrightTech Electronics. Yes, we sell Samsung televisions. Are you looking for a particular screen size or budget?", true)
+                    // Messages Timeline (Une AI addresses customer by verified full name)
+                    ChatBubble("Customer (+234 801 234 5678)", "Good evening. Do you sell Samsung televisions?", false)
+                    ChatBubble("Une AI", "Good evening, Mr. Chidi Okafor! Welcome to BrightTech Electronics. Yes, we sell Samsung televisions. Are you looking for a particular screen size or budget?", true)
                     ChatBubble("Customer", "Do you have a 55-inch smart TV?", false)
-                    ChatBubble("Une AI", "Yes! We currently have the Samsung 55-inch Smart TV listed for ₦485,000. Would you like me to generate an order and provide a secure payment link?", true)
+                    ChatBubble("Une AI", "Yes, Mr. Okafor! We currently have the Samsung 55-inch Smart TV listed for ₦485,000. Would you like me to generate an order and provide a secure payment link?", true)
                     ChatBubble("Customer", "Can I pay now and collect tomorrow?", false)
                     ChatBubble("Une AI", "Certainly! Our office opens tomorrow at 8:00 AM. Here is your order link: https://pay.brighttech.example.com/order/904812", true)
                 }

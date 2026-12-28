@@ -110,10 +110,27 @@ data class Contact(
     val organizationId: String,
     val whatsappId: String, // Phone number string e.g. "2348012345678"
     val name: String? = null,
+    val verifiedFullName: String? = null,
+    val isNinVerified: Boolean = false,
+    val isQoreIdVerified: Boolean = false,
+    val customerLoyaltyTier: String = "REGULAR",
+    val totalPastOrdersCount: Int = 0,
     val profilePicUrl: String? = null,
     val tags: List<String> = emptyList(),
     val metadata: Map<String, String> = emptyMap(),
     val createdAt: String
+)
+
+@Serializable
+data class VerifiedCustomerProfile(
+    val phoneNumber: String,
+    val verifiedFullName: String,
+    val isIdentityVerified: Boolean = true, // Verified via NIN / QoreID / Clerk User Registry
+    val verificationSource: String = "Awajimaa User Registry (NIN/QoreID)",
+    val email: String? = null,
+    val avatarUrl: String? = null,
+    val loyaltyTier: String = "VIP",
+    val activeOrdersCount: Int = 1
 )
 
 @Serializable
