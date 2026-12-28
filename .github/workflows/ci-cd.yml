@@ -1,0 +1,49 @@
+name: WhatsappAI CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    name: Build Compose Multiplatform & Run Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Grant Execute Permissions for Gradlew
+        run: chmod +x gradlew
+
+      - name: Build Android APK
+        run: ./gradlew :composeApp:assembleDebug
+
+      - name: Build WasmJs Web Distribution
+        run: ./gradlew :composeApp:wasmJsBrowserDistribution
+
+      - name: Build Desktop Package
+        run: ./gradlew :composeApp:packageDistributionForCurrentOS
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: whatsapp-ai-android-debug
+          path: composeApp/build/outputs/apk/debug/*.apk
+
+      - name: Upload Web WasmJs Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: whatsapp-ai-web-wasmjs
+          path: composeApp/build/dist/wasmJs/productionExecutable/

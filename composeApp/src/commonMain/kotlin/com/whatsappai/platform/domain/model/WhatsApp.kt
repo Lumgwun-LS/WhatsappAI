@@ -1,0 +1,123 @@
+package com.whatsappai.platform.domain.model
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+enum class MessageType {
+    TEXT,
+    IMAGE,
+    DOCUMENT,
+    AUDIO,
+    VIDEO,
+    TEMPLATE,
+    LOCATION,
+    INTERACTIVE_BUTTON,
+    INTERACTIVE_LIST
+}
+
+@Serializable
+enum class MessageDirection {
+    INBOUND,
+    OUTBOUND
+}
+
+@Serializable
+enum class MessageStatus {
+    PENDING,
+    SENT,
+    DELIVERED,
+    READ,
+    FAILED
+}
+
+@Serializable
+enum class TemplateCategory {
+    MARKETING,
+    UTILITY,
+    AUTHENTICATION
+}
+
+@Serializable
+data class WhatsAppAccount(
+    val id: String,
+    val organizationId: String,
+    val wabaId: String, // WhatsApp Business Account ID
+    val businessName: String,
+    val isConnected: Boolean,
+    val accessToken: String? = null,
+    val createdAt: String
+)
+
+@Serializable
+data class WhatsAppPhoneNumber(
+    val id: String,
+    val whatsappAccountId: String,
+    val organizationId: String,
+    val phoneNumberId: String,
+    val displayPhoneNumber: String,
+    val verifiedName: String,
+    val qualityRating: String = "GREEN",
+    val isActive: Boolean = true
+)
+
+@Serializable
+data class Contact(
+    val id: String,
+    val organizationId: String,
+    val whatsappId: String, // Phone number string e.g. "2348012345678"
+    val name: String? = null,
+    val profilePicUrl: String? = null,
+    val tags: List<String> = emptyList(),
+    val metadata: Map<String, String> = emptyMap(),
+    val createdAt: String
+)
+
+@Serializable
+data class Conversation(
+    val id: String,
+    val organizationId: String,
+    val phoneNumberId: String,
+    val contactId: String,
+    val assignedAgentId: String? = null,
+    val isHumanEscalated: Boolean = false,
+    val lastMessageAt: String,
+    val createdAt: String
+)
+
+@Serializable
+data class Message(
+    val id: String,
+    val conversationId: String,
+    val organizationId: String,
+    val whatsappMessageId: String? = null,
+    val direction: MessageDirection,
+    val type: MessageType,
+    val textContent: String? = null,
+    val mediaUrl: String? = null,
+    val caption: String? = null,
+    val status: MessageStatus = MessageStatus.PENDING,
+    val isGeneratedByAi: Boolean = false,
+    val timestamp: String
+)
+
+@Serializable
+data class MessageTemplate(
+    val id: String,
+    val organizationId: String,
+    val name: String,
+    val language: String = "en_US",
+    val category: TemplateCategory,
+    val bodyText: String,
+    val headerType: String? = null, // TEXT, IMAGE, DOCUMENT
+    val buttons: List<String> = emptyList(),
+    val status: String = "APPROVED" // APPROVED, PENDING, REJECTED
+)
+
+@Serializable
+data class MessageDeliveryEvent(
+    val id: String,
+    val messageId: String,
+    val status: MessageStatus,
+    val rawPayload: String? = null,
+    val eventTimestamp: String
+)

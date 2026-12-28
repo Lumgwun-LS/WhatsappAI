@@ -1,0 +1,268 @@
+package com.whatsappai.platform.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun WhatsAppGatewayScreen() {
+    var selectedTab by remember { mutableStateOf(0) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp)
+    ) {
+        Text(
+            text = "WhatsApp Gateway",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold
+        )
+        Text(
+            text = "Official Meta Cloud API Webhooks, Live Inbox & Intelligent Human Handoff Tickets",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+            modifier = Modifier.padding(bottom = 16.dp)
+        )
+
+        TabRow(selectedTabIndex = selectedTab) {
+            Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }) {
+                Text("Live Conversations", modifier = Modifier.padding(12.dp))
+            }
+            Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }) {
+                Text("Human Handoff Tickets", modifier = Modifier.padding(12.dp))
+            }
+            Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }) {
+                Text("Phone Numbers", modifier = Modifier.padding(12.dp))
+            }
+            Tab(selected = selectedTab == 3, onClick = { selectedTab = 3 }) {
+                Text("Message Templates", modifier = Modifier.padding(12.dp))
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        when (selectedTab) {
+            0 -> LiveConversationsTab()
+            1 -> HumanHandoffTicketsTab()
+            2 -> PhoneNumbersTab()
+            3 -> MessageTemplatesTab()
+        }
+    }
+}
+
+@Composable
+fun LiveConversationsTab() {
+    var isAiPaused by remember { mutableStateOf(false) }
+
+    Row(
+        modifier = Modifier.fillMaxSize(),
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        // Conversation List
+        Card(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight(),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text("Active Chats", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.height(12.dp))
+                LazyColumn {
+                    items(
+                        listOf(
+                            Triple("Chidi Okafor", "Can I pay now and collect tomorrow?", "10:32 PM"),
+                            Triple("Emeka Nnamdi", "I paid yesterday, but product hasn't arrived (Ticket #4029)", "10:15 PM"),
+                            Triple("Grace Bello", "Please send receipt for transaction #8492", "09:15 PM")
+                        )
+                    ) { (name, lastMsg, time) ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { }
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.primaryContainer),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(name.take(1), fontWeight = FontWeight.Bold)
+                            }
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(name, fontWeight = FontWeight.SemiBold)
+                                Text(lastMsg, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), maxLines = 1)
+                            }
+                            Text(time, style = MaterialTheme.typography.labelSmall)
+                        }
+                        Divider(modifier = Modifier.padding(vertical = 4.dp))
+                    }
+                }
+            }
+        }
+
+        // Chat Details Panel
+        Card(
+            modifier = Modifier
+                .weight(2f)
+                .fillMaxHeight(),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("Conversation: Chidi Okafor (+234 801 234 5678)", fontWeight = FontWeight.Bold)
+                        Surface(
+                            color = if (isAiPaused) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.tertiaryContainer,
+                            shape = RoundedCornerShape(16.dp)
+                        ) {
+                            Text(
+                                if (isAiPaused) "Human Takeover Active (AI Auto-Reply Paused)" else "AI Sales Assistant (After-Hours Active)",
+                                style = MaterialTheme.typography.labelSmall,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                                color = if (isAiPaused) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onTertiaryContainer
+                            )
+                        }
+                    }
+                    Divider(modifier = Modifier.padding(vertical = 12.dp))
+                    
+                    // Messages Timeline
+                    ChatBubble("Customer", "Good evening. Do you sell Samsung televisions?", false)
+                    ChatBubble("AI Agent", "Good evening! Welcome to BrightTech Electronics. Yes, we sell Samsung televisions. Are you looking for a particular screen size or budget?", true)
+                    ChatBubble("Customer", "Do you have a 55-inch smart TV?", false)
+                    ChatBubble("AI Agent", "Yes! We currently have the Samsung 55-inch Smart TV listed for ₦485,000. Would you like me to generate an order and provide a secure payment link?", true)
+                    ChatBubble("Customer", "Can I pay now and collect tomorrow?", false)
+                    ChatBubble("AI Agent", "Certainly! Our office opens tomorrow at 8:00 AM. Here is your order link: https://pay.brighttech.example.com/order/904812", true)
+                }
+
+                Column {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        TextButton(onClick = { isAiPaused = !isAiPaused }) {
+                            Text(if (isAiPaused) "Release Chat Back to AI" else "Pause AI & Take Over Manually")
+                        }
+                    }
+
+                    Row(modifier = Modifier.fillMaxWidth()) {
+                        OutlinedTextField(
+                            value = "",
+                            onValueChange = {},
+                            placeholder = { Text("Type a manual message to customer...") },
+                            modifier = Modifier.weight(1f)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Button(onClick = {}) {
+                            Text("Send")
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun HumanHandoffTicketsTab() {
+    Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Text("Intelligent Human Handoff Support Tickets", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                "When AI encounters payment disputes, refund requests, complaints, or low confidence, a ticket is logged & AI auto-replies are paused until released.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+
+            LazyColumn {
+                items(
+                    listOf(
+                        Triple("Ticket #4029 - Emeka Nnamdi (+234 803 111 2233)", "Reason: PAYMENT_DISPUTE ('Paid yesterday, product hasn't arrived')", "STATUS: OPEN (AI Paused)"),
+                        Triple("Ticket #4028 - Funke Adebayo (+234 812 444 5566)", "Reason: REFUND_REQUEST ('Requesting refund for broken adapter')", "STATUS: IN_PROGRESS"),
+                        Triple("Ticket #4027 - Tariq Musa (+234 802 888 9900)", "Reason: CUSTOMER_REQUEST ('I want to talk to manager')", "STATUS: RESOLVED")
+                    )
+                ) { (title, desc, status) ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 12.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(title, fontWeight = FontWeight.Bold)
+                            Text(desc, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                        }
+                        Button(onClick = {}) { Text("View & Assign") }
+                    }
+                    Divider()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun PhoneNumbersTab() {
+    Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Text("Connected Meta WhatsApp Phone Numbers", fontWeight = FontWeight.Bold)
+            Spacer(modifier = Modifier.height(12.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text("+234 809 000 1122 (BrightTech Main Sales)", fontWeight = FontWeight.SemiBold)
+                    Text("WABA ID: 109283746501928 | Quality Rating: GREEN", style = MaterialTheme.typography.bodySmall)
+                }
+                Button(onClick = {}) { Text("Manage Webhooks") }
+            }
+        }
+    }
+}
+
+@Composable
+fun MessageTemplatesTab() {
+    Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Text("WhatsApp Business Message Templates (Approved)", fontWeight = FontWeight.Bold)
+            Spacer(modifier = Modifier.height(12.dp))
+            Text("• order_payment_receipt (UTILITY) - APPROVED", style = MaterialTheme.typography.bodyMedium)
+            Text("• otp_verification_code (AUTHENTICATION) - APPROVED", style = MaterialTheme.typography.bodyMedium)
+            Text("• promotional_discount_offer (MARKETING) - APPROVED", style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
