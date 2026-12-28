@@ -30,12 +30,12 @@ fun AIAgentScreen() {
             .padding(24.dp)
     ) {
         Text(
-            text = "AI Agent & Knowledge Center",
+            text = "Une AI Agent & Knowledge Center",
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold
         )
         Text(
-            text = "Configure Business AI Knowledge, Operating Modes (24/7, After-Hours, Hybrid) & Test Simulator",
+            text = "Une AI Engine — Scoped to User & Organization Details (Multi-Tenant Isolation Active)",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
             modifier = Modifier.padding(bottom = 16.dp)

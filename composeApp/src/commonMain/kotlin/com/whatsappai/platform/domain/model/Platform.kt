@@ -81,3 +81,12 @@ data class UsageRecord(
     val count: Long,
     val recordedAt: String
 )
+
+@Serializable
+data class UserOrgContext(
+    val currentUser: User,
+    val currentOrganization: Organization,
+    val memberRole: UserRole = UserRole.ORG_ADMIN,
+    val subscription: Subscription? = null,
+    val tenantIsolationToken: String = ""
+)
