@@ -283,6 +283,17 @@ fun PhoneNumbersTab() {
                 Text("• Capture & Manage Ad Leads: Automatic Une AI WhatsApp outreach on Click-to-WhatsApp ad leads", style = MaterialTheme.typography.bodySmall)
                 Text("• Create & Manage Ads API: Launch Meta Click-to-WhatsApp campaigns directly from Awajimaa", style = MaterialTheme.typography.bodySmall)
                 Text("• Measure Ad Performance API: Real-time ROI analytics on ad spend vs. Une AI sales orders", style = MaterialTheme.typography.bodySmall)
+
+                Spacer(modifier = Modifier.height(16.dp))
+                Divider()
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Text("Meta Webhook Verification Settings:", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.height(6.dp))
+                Text("Callback URL: https://api.awajimaa.com/api/v1/whatsapp/webhook", fontWeight = FontWeight.SemiBold)
+                Text("Verify Token: awajimaa_whatsapp_webhook_secret_2026", fontWeight = FontWeight.SemiBold)
+                Spacer(modifier = Modifier.height(6.dp))
+                Text("Note: Meta requires the endpoint to return HTTP 200 plain text matching hub.challenge.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
             }
         }
 
