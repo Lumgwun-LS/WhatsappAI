@@ -22,17 +22,38 @@ fun DeveloperScreen() {
             .fillMaxSize()
             .padding(24.dp)
     ) {
-        Text(
-            text = "Developer Platform & SaaS APIs",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = "Enable external apps, e-commerce stores, and software to integrate Une AI's 24/7 WhatsApp Engine",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-            modifier = Modifier.padding(bottom = 16.dp)
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column {
+                Text(
+                    text = "Developer Platform & Organization API Suite",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "Unlocked via Worker Role 'DEVELOPER' or 'DEVELOPER_PORTAL_ACCESS' Permission in AwaHubApp",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                )
+            }
+            Surface(
+                color = MaterialTheme.colorScheme.primaryContainer,
+                shape = RoundedCornerShape(20.dp)
+            ) {
+                Text(
+                    text = "Scoped strictly to Organization: BrightTech Electronics",
+                    style = MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.padding(bottom = 16.dp))
 
         TabRow(selectedTabIndex = devTab) {
             Tab(selected = devTab == 0, onClick = { devTab = 0 }) { Text("API Keys", modifier = Modifier.padding(12.dp)) }

@@ -18,6 +18,7 @@ enum class WorkerPermission {
     MANAGE_AI_AGENTS,
     MANAGE_KNOWLEDGE_BASE,
     MANAGE_BRANCHES_AND_DEPARTMENTS,
+    DEVELOPER_PORTAL_ACCESS,      // Developer Dashboard access for creating API keys & webhooks scoped to Org
     VIEW_ANALYTICS
 }
 
@@ -90,7 +91,10 @@ data class Worker(
     val email: String,
     val phone: String,
     val role: UserRole = UserRole.WORKER,
-    val permissions: List<WorkerPermission> = listOf(WorkerPermission.CAN_RESPOND_ON_ORG_MESSAGING),
+    val permissions: List<WorkerPermission> = listOf(
+        WorkerPermission.CAN_RESPOND_ON_ORG_MESSAGING,
+        WorkerPermission.DEVELOPER_PORTAL_ACCESS
+    ),
     val canRespondOnOrgMessaging: Boolean = true,
     val isAvailableForHandoff: Boolean = true,
     val activeHandoffsCount: Int = 0
