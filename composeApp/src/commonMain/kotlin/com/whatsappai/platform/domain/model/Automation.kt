@@ -11,9 +11,11 @@ enum class TriggerType {
     PAYMENT_RECEIVED,
     ORDER_STATUS_CHANGED,
     HUMAN_ESCALATION_REQUESTED,
-    ABANDONED_CART_DETECTED,      // BotSailor feature: E-commerce abandoned cart trigger
-    COD_VERIFICATION_REQUESTED,    // BotSailor feature: Cash on delivery order verification
-    TIMED_NO_PURCHASE_SEQUENCE     // BotSailor feature: Timed follow-up sequence when customer drops off
+    ABANDONED_CART_DETECTED,      // E-commerce abandoned cart trigger
+    COD_VERIFICATION_REQUESTED,    // Cash on delivery order verification
+    TIMED_NO_PURCHASE_SEQUENCE,    // Timed follow-up sequence when customer drops off
+    META_LEAD_AD_SUBMITTED,        // Facebook / Instagram Lead Ad submission
+    SOCIAL_COMMENT_INTEREST_DETECTED // Customer comment expressing product interest on FB/IG/TikTok
 }
 
 @Serializable
@@ -27,8 +29,35 @@ enum class ActionType {
     ASSIGN_CONVERSATION_TO_WORKER,
     UPDATE_CONTACT_TAGS,
     SEND_BROADCAST_CAMPAIGN,
-    TRIGGER_TIMED_FOLLOW_UP
+    TRIGGER_TIMED_FOLLOW_UP,
+    GENERATE_AND_SEND_PERSONALIZED_EMAIL, // AI writes and sends personalized outreach email
+    BOOK_CALENDAR_CALL                   // AI books a call directly in MeetingTab / Calendar
 }
+
+@Serializable
+enum class LeadStatus {
+    NEW_DISCOVERED,
+    AI_EMAIL_SENT,
+    WHATSAPP_ENGAGED,
+    CALL_BOOKED,
+    CONVERTED_CUSTOMER
+}
+
+@Serializable
+data class ProspectLead(
+    val id: String,
+    val organizationId: String,
+    val platformSource: String, // FACEBOOK_LEAD_AD, INSTAGRAM_COMMENT, TIKTOK_AD, WEBSITE
+    val prospectName: String,
+    val email: String? = null,
+    val phoneNumber: String? = null,
+    val interestedProduct: String,
+    val aiGeneratedPersonalizedEmail: String? = null,
+    val leadScore: Int = 85, // 0 - 100 Lead Quality Score
+    val bookedMeetingTime: String? = null,
+    val status: LeadStatus = LeadStatus.NEW_DISCOVERED,
+    val discoveredAt: String
+)
 
 @Serializable
 data class Workflow(

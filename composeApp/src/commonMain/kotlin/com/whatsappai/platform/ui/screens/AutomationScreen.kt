@@ -34,7 +34,7 @@ fun AutomationScreen() {
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "No-Code Chatbot Flows, Targeted Broadcasts, Sequences & E-Commerce Automation",
+                    text = "No-Code Chatbot Flows, Outbound Prospecting, AI Personalized Emails & Call Booking",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                 )
@@ -44,11 +44,12 @@ fun AutomationScreen() {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        TabRow(selectedTabIndex = autoTab) {
+        ScrollableTabRow(selectedTabIndex = autoTab, edgePadding = 0.dp) {
             Tab(selected = autoTab == 0, onClick = { autoTab = 0 }) { Text("Visual Flow Builder", modifier = Modifier.padding(12.dp)) }
             Tab(selected = autoTab == 1, onClick = { autoTab = 1 }) { Text("Broadcast Campaigns", modifier = Modifier.padding(12.dp)) }
             Tab(selected = autoTab == 2, onClick = { autoTab = 2 }) { Text("Timed Follow-up Sequences", modifier = Modifier.padding(12.dp)) }
             Tab(selected = autoTab == 3, onClick = { autoTab = 3 }) { Text("Shopify & WooCommerce", modifier = Modifier.padding(12.dp)) }
+            Tab(selected = autoTab == 4, onClick = { autoTab = 4 }) { Text("Outbound Prospecting & Calls", modifier = Modifier.padding(12.dp)) }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -58,6 +59,7 @@ fun AutomationScreen() {
             1 -> BroadcastCampaignsTab()
             2 -> TimedSequencesTab()
             3 -> EcommerceAutomationTab()
+            4 -> OutboundProspectingTab()
         }
     }
 }
@@ -75,7 +77,8 @@ fun VisualFlowBuilderTab() {
                         listOf(
                             Triple("Off-Hours Sales & Lead Capture Flow", "Trigger: Customer message received off-hours -> Action: Une AI RAG Response & Order Link", "ACTIVE"),
                             Triple("Abandoned Cart Auto-Recovery Flow", "Trigger: Shopify Abandoned Cart event -> Action: Send WhatsApp reminder after 1 hour", "ACTIVE"),
-                            Triple("Human Escalation & Ticket Router", "Trigger: Keyword 'human' or payment dispute -> Action: Route to Branch/Dept & Alert Worker", "ACTIVE")
+                            Triple("Human Escalation & Ticket Router", "Trigger: Keyword 'human' or payment dispute -> Action: Route to Branch/Dept & Alert Worker", "ACTIVE"),
+                            Triple("AI Lead Prospecting & Call Booking Flow", "Trigger: Meta Lead Ad or Instagram comment -> Action: Write AI Email & Book MeetingTab Call", "ACTIVE")
                         )
                     ) { (name, desc, status) ->
                         Row(
@@ -148,6 +151,48 @@ fun EcommerceAutomationTab() {
             Text("• Abandoned Cart Auto-Recovery: Bring checkout drop-offs back automatically over WhatsApp", style = MaterialTheme.typography.bodySmall)
             Text("• Order Notifications: Automated order confirmation, shipping updates, and tracking numbers", style = MaterialTheme.typography.bodySmall)
             Text("• Cash-on-Delivery (COD) Verification: Confirm cash-on-delivery orders before dispatching", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
+fun OutboundProspectingTab() {
+    Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Text("AI Outbound Prospecting & Automated Call Booking Engine", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                "Une AI finds people interested in your products on Facebook & Instagram, writes personalized emails, and books calls in MeetingTab:",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+
+            LazyColumn(modifier = Modifier.height(280.dp)) {
+                items(
+                    listOf(
+                        Triple("Lead: Emeka Nnamdi (from Instagram Comment)", "Product: Samsung 55\" Smart TV • Lead Score: 92/100", "AI Email Sent & Call Booked for Tomorrow 10 AM (MeetingTab)"),
+                        Triple("Lead: Funke Adebayo (from FB Lead Ad)", "Product: Solar Inverter System 3.5kVA • Lead Score: 88/100", "AI Email Sent & Call Booked for Wednesday 2 PM (MeetingTab)"),
+                        Triple("Lead: Tariq Musa (from TikTok Ad)", "Product: LG 65\" OLED TV • Lead Score: 95/100", "WhatsApp Engaged & Payment Link Dispatched")
+                    )
+                ) { (leadInfo, details, status) ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(leadInfo, fontWeight = FontWeight.Bold)
+                            Text(details, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                            Text(status, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                        }
+                        Button(onClick = {}) { Text("View Call Link") }
+                    }
+                    Divider()
+                }
+            }
         }
     }
 }
