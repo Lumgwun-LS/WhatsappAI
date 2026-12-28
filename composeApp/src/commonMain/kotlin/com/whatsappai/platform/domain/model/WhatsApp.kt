@@ -73,7 +73,9 @@ data class MetaAppConfig(
         MetaWebhookField.ACCOUNT_UPDATE,
         MetaWebhookField.BUSINESS_CAPABILITY_UPDATE,
         MetaWebhookField.PHONE_NUMBER_QUALITY_UPDATE,
-        MetaWebhookField.CALLS
+        MetaWebhookField.CALLS,
+        MetaWebhookField.SMB_APP_STATE_SYNC,
+        MetaWebhookField.SMB_MESSAGE_ECHOES
     ),
     val isMarketingApiLeadCaptureEnabled: Boolean = true, // Capture & manage ad leads with Marketing API
     val isMetaAdsManagerEnabled: Boolean = true,          // Create & manage ads with Marketing API
@@ -101,6 +103,7 @@ data class WhatsAppPhoneNumber(
     val displayPhoneNumber: String,
     val verifiedName: String,
     val qualityRating: String = "GREEN",
+    val isCoexistenceModeEnabled: Boolean = true, // WhatsApp Business App + Cloud API coexistence support
     val isActive: Boolean = true
 )
 
@@ -146,6 +149,7 @@ data class Conversation(
     val contactId: String,
     val assignedAgentId: String? = null,
     val isHumanEscalated: Boolean = false,
+    val internalTeamNotes: List<String> = emptyList(), // Shared team inbox collaboration notes
     val lastMessageAt: String,
     val createdAt: String
 )
@@ -161,6 +165,7 @@ data class Message(
     val textContent: String? = null,
     val mediaUrl: String? = null,
     val caption: String? = null,
+    val interactiveChoices: List<String> = emptyList(), // Quick reply buttons / interactive list choices
     val status: MessageStatus = MessageStatus.PENDING,
     val isGeneratedByAi: Boolean = false,
     val timestamp: String
@@ -176,6 +181,7 @@ data class MessageTemplate(
     val bodyText: String,
     val headerType: String? = null, // TEXT, IMAGE, DOCUMENT
     val buttons: List<String> = emptyList(),
+    val templateVariables: List<String> = listOf("name", "product", "orderLink"), // Official Meta personalized variables
     val status: String = "APPROVED" // APPROVED, PENDING, REJECTED
 )
 

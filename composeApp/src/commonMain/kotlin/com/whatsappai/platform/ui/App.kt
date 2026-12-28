@@ -22,7 +22,8 @@ enum class NavigationItem(val title: String) {
     AI_AGENT("AI Agent & RAG"),
     AUTOMATION("Automation Engine"),
     TRANSACTIONS("Transactions & OTP"),
-    DEVELOPER("Developer Platform")
+    DEVELOPER("Developer Platform"),
+    ANALYTICS("Analytics & Reports")
 }
 
 @Composable
@@ -132,6 +133,7 @@ fun App() {
                             NavigationItem.AUTOMATION -> AutomationScreen()
                             NavigationItem.TRANSACTIONS -> TransactionsScreen()
                             NavigationItem.DEVELOPER -> DeveloperScreen()
+                            NavigationItem.ANALYTICS -> AnalyticsScreen()
                         }
                     }
                 }
