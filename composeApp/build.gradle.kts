@@ -67,17 +67,17 @@ kotlin {
             implementation(libs.ktor.client.okhttp)
         }
         
-        desktopMain.dependencies {
+        getByName("desktopMain").dependencies {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutines.swing)
             implementation(libs.ktor.client.cio)
         }
         
-        wasmJsMain.dependencies {
+        getByName("wasmJsMain").dependencies {
             implementation(libs.ktor.client.js)
         }
         
-        iosMain.dependencies {
+        getByName("iosMain").dependencies {
             implementation(libs.ktor.client.darwin)
         }
     }
