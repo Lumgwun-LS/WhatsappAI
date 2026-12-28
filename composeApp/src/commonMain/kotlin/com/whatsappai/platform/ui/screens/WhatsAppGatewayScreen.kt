@@ -196,10 +196,10 @@ fun LiveConversationsTab() {
 fun HumanHandoffTicketsTab() {
     Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
         Column(modifier = Modifier.padding(20.dp)) {
-            Text("Intelligent Human Handoff Support Tickets", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("Intelligent Human Handoff & Worker Routing Engine", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                "When AI encounters payment disputes, refund requests, complaints, or low confidence, a ticket is logged & AI auto-replies are paused until released.",
+                "When Une AI encounters payment disputes, refund requests, or customer escalation, it routes the ticket to the specific Office Branch & Department and alerts Workers with 'CAN_RESPOND_ON_ORG_MESSAGING' permission via WebSocket Push & WhatsApp Worker Alerts.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
             )
@@ -208,9 +208,9 @@ fun HumanHandoffTicketsTab() {
             LazyColumn {
                 items(
                     listOf(
-                        Triple("Ticket #4029 - Emeka Nnamdi (+234 803 111 2233)", "Reason: PAYMENT_DISPUTE ('Paid yesterday, product hasn't arrived')", "STATUS: OPEN (AI Paused)"),
-                        Triple("Ticket #4028 - Funke Adebayo (+234 812 444 5566)", "Reason: REFUND_REQUEST ('Requesting refund for broken adapter')", "STATUS: IN_PROGRESS"),
-                        Triple("Ticket #4027 - Tariq Musa (+234 802 888 9900)", "Reason: CUSTOMER_REQUEST ('I want to talk to manager')", "STATUS: RESOLVED")
+                        Triple("Ticket #4029 - Emeka Nnamdi (+234 803 111 2233)", "Branch: Abuja Main • Dept: Finance & Billing • Alert: WebSocket Push Sent • Worker: Chidi Okafor (CAN_RESPOND)", "STATUS: OPEN (AI Paused)"),
+                        Triple("Ticket #4028 - Funke Adebayo (+234 812 444 5566)", "Branch: Lagos Head Office • Dept: Customer Support • Alert: WhatsApp Alert Sent • Worker: Grace Bello (CAN_RESPOND)", "STATUS: IN_PROGRESS"),
+                        Triple("Ticket #4027 - Tariq Musa (+234 802 888 9900)", "Branch: Port Harcourt • Dept: Sales & Orders • Alert: WebSocket Push • Worker: Tariq Admin", "STATUS: RESOLVED")
                     )
                 ) { (title, desc, status) ->
                     Row(
@@ -220,14 +220,18 @@ fun HumanHandoffTicketsTab() {
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column {
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(title, fontWeight = FontWeight.Bold)
                             Text(desc, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                         }
-                        Button(onClick = {}) { Text("View & Assign") }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Button(onClick = {}) { Text("Take Over Chat") }
                     }
                     Divider()
                 }
+            }
+        }
+    }
             }
         }
     }

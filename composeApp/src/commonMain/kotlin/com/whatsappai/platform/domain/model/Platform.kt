@@ -7,8 +7,18 @@ enum class UserRole {
     SUPER_ADMIN,
     ORG_ADMIN,
     AGENT_MANAGER,
+    WORKER, // Organization Worker in AwaHubApp
     DEVELOPER,
     VIEWER
+}
+
+@Serializable
+enum class WorkerPermission {
+    CAN_RESPOND_ON_ORG_MESSAGING, // Explicit permission to respond on Organization messaging platform
+    MANAGE_AI_AGENTS,
+    MANAGE_KNOWLEDGE_BASE,
+    MANAGE_BRANCHES_AND_DEPARTMENTS,
+    VIEW_ANALYTICS
 }
 
 @Serializable
@@ -48,6 +58,42 @@ data class Organization(
     val ownerId: String,
     val createdAt: String,
     val updatedAt: String
+)
+
+@Serializable
+data class OfficeBranch(
+    val id: String,
+    val organizationId: String,
+    val name: String, // e.g. "Abuja Main Branch", "Lagos Head Office"
+    val city: String,
+    val address: String,
+    val phone: String? = null
+)
+
+@Serializable
+data class Department(
+    val id: String,
+    val organizationId: String,
+    val branchId: String? = null,
+    val name: String, // e.g. "Sales & Orders", "Customer Support", "Finance & Billing", "Logistics"
+    val code: String
+)
+
+@Serializable
+data class Worker(
+    val id: String,
+    val organizationId: String,
+    val branchId: String? = null,
+    val departmentId: String? = null,
+    val userId: String,
+    val fullName: String,
+    val email: String,
+    val phone: String,
+    val role: UserRole = UserRole.WORKER,
+    val permissions: List<WorkerPermission> = listOf(WorkerPermission.CAN_RESPOND_ON_ORG_MESSAGING),
+    val canRespondOnOrgMessaging: Boolean = true,
+    val isAvailableForHandoff: Boolean = true,
+    val activeHandoffsCount: Int = 0
 )
 
 @Serializable

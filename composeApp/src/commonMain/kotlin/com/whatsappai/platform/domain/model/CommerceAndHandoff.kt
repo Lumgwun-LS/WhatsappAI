@@ -31,9 +31,13 @@ data class SupportTicket(
     val customerPhone: String,
     val triggerReason: HandoffReason,
     val initialSummary: String,
+    val targetBranchId: String? = null,
+    val targetDepartmentId: String? = null,
+    val assignedWorkerId: String? = null,
+    val assignedWorkerName: String? = null,
+    val alertMethodSent: String = "WEBSOCKET_PUSH", // WEBSOCKET_PUSH, WHATSAPP_WORKER_ALERT, SMS
     val status: TicketStatus = TicketStatus.OPEN,
-    val assignedStaffId: String? = null,
-    val isAiAutoReplyPaused: Boolean = true, // Once human takes over, AI stops auto replies until released
+    val isAiAutoReplyPaused: Boolean = true, // Once human Worker takes over, Une AI stops auto replies until released
     val createdAt: String,
     val resolvedAt: String? = null
 )
