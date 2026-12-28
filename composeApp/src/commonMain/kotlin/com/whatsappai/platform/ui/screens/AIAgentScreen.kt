@@ -152,13 +152,15 @@ fun ConfigurationPanelTab() {
         ) {
             LazyColumn(modifier = Modifier.padding(20.dp)) {
                 item {
-                    Text("Sales Capabilities & Guardrails", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text("Enterprise Modules & Industry Vertical Settings", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    ToggleControlRow("Product Recommendations", "Suggest matching products from catalog", true)
-                    ToggleControlRow("Order Creation & Payment Links", "Generate orders & payment links automatically", true)
-                    ToggleControlRow("Strict Payment Verification", "Verify gateway webhooks (Never trust screenshot claims)", true)
-                    ToggleControlRow("Intelligent Human Handoff", "Create support ticket & pause AI auto-replies when needed", true)
+                    ToggleControlRow("Customer Support 24/7 Automation", "Handling inquiries, troubleshooting & instant ticket resolution", true)
+                    ToggleControlRow("Outbound Sales & Lead Prospecting", "AI agents making outbound outreach, qualifying leads & booking calls", true)
+                    ToggleControlRow("Multi-Industry Appointment Scheduling", "Healthcare clinic slots, hospitality hotel bookings & financial consultations", true)
+                    ToggleControlRow("Transactional Support & Order Desk", "Checking balances, processing returns, updating accounts & tracking shipments", true)
+                    ToggleControlRow("Employee-Facing Helpdesk & HR", "IT helpdesk ticket resolution, HR onboarding & internal documentation search", true)
+                    ToggleControlRow("Accessibility & Hands-Free Voice AI", "Voice-based Speech-To-Text / Text-To-Speech navigation for all users", true)
 
                     Spacer(modifier = Modifier.height(16.dp))
                     Divider()
@@ -167,7 +169,7 @@ fun ConfigurationPanelTab() {
                     Text("Unknown Questions Policy", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        "When the AI cannot find verified information in the Knowledge Base:",
+                        "When Une AI cannot find verified information in the Knowledge Base:",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                     )

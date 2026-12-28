@@ -19,6 +19,16 @@ enum class AIOperatingMode {
 }
 
 @Serializable
+enum class IndustryVertical {
+    CUSTOMER_SUPPORT_AUTOMATION, // 24/7 inquiry handling, troubleshooting, ticket resolution
+    OUTBOUND_SALES_LEADS,        // AI agents making outbound messages/calls, lead qualification, booking meetings
+    APPOINTMENT_SCHEDULING,      // Healthcare clinics, hospitality/hotels, financial consultation
+    ORDER_TRANSACTIONAL,         // Balance checks, returns processing, account updates, order tracking
+    EMPLOYEE_ENTERPRISE,         // IT helpdesk, HR onboarding, internal knowledge retrieval
+    ACCESSIBILITY_VOICE          // Voice-based interfaces, Speech-to-Text/Text-to-Speech for hands-free navigation
+}
+
+@Serializable
 enum class ResponseLength {
     SHORT,
     MEDIUM,
@@ -61,7 +71,10 @@ enum class AgentToolCategory {
     TASKS_BIZ_BOOK,       // Task management & Digital Biz Book entries
     TAXI_LOGISTICS,       // Taxi booking & parcel dispatch requests
     PROPERTY_REAL_ESTATE, // Property listing search, filter by location/budget & schedule tours
-    ORGANIZATION_SUITE    // CRM, Support Desk, Payment Links & Telephony/WebRTC escalation
+    ORGANIZATION_SUITE,   // CRM, Support Desk, Payment Links & Telephony/WebRTC escalation
+    OUTBOUND_PROSPECTING, // Lead scoring, outbound prospect outreach & meeting booking
+    HR_IT_HELPDESK,       // Internal employee onboarding, IT ticket resolution & policy search
+    VOICE_ACCESSIBILITY   // Hands-free voice interface processing (STT / TTS)
 }
 
 @Serializable
@@ -77,11 +90,13 @@ data class AIAgent(
     val systemPrompt: String = "You are Une AI, the intelligent sales, support, and business assistant for AwaHub. Provide accurate product details, answer inquiries, and automate orders.",
     val languagePreference: String = "English",
     val operatingMode: AIOperatingMode = AIOperatingMode.MODE_AFTER_HOURS,
+    val industryVertical: IndustryVertical = IndustryVertical.CUSTOMER_SUPPORT_AUTOMATION,
     val timeZone: String = "Africa/Lagos",
     val responseLength: ResponseLength = ResponseLength.MEDIUM,
     val productRecommendationsEnabled: Boolean = true,
     val paymentAssistanceEnabled: Boolean = true,
     val orderCreationEnabled: Boolean = true,
+    val voiceAccessibilityEnabled: Boolean = true,
     val refundApprovalPolicy: String = "Human approval required",
     val unknownQuestionsPolicy: UnknownQuestionPolicy = UnknownQuestionPolicy.ESCALATE_TO_HUMAN,
     val isHumanEscalationEnabled: Boolean = true,
