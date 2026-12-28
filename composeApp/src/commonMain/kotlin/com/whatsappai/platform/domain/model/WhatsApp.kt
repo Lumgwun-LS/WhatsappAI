@@ -38,6 +38,17 @@ enum class TemplateCategory {
 }
 
 @Serializable
+data class MetaAppConfig(
+    val metaAppId: String = "1001786425162118", // Awajimaa App Published Meta App ID
+    val appName: String = "Awajimaa App",
+    val systemUserAccessToken: String? = null,
+    val webhookVerifyToken: String = "awajimaa_whatsapp_webhook_secret_2026",
+    val isMarketingApiLeadCaptureEnabled: Boolean = true, // Capture & manage ad leads with Marketing API
+    val isMetaAdsManagerEnabled: Boolean = true,          // Create & manage ads with Marketing API
+    val isAdPerformanceAnalyticsEnabled: Boolean = true   // Measure ad performance data with Marketing API
+)
+
+@Serializable
 data class WhatsAppAccount(
     val id: String,
     val organizationId: String,
@@ -45,6 +56,7 @@ data class WhatsAppAccount(
     val businessName: String,
     val isConnected: Boolean,
     val accessToken: String? = null,
+    val isEmbeddedSignup: Boolean = true, // Connected via Meta Embedded Signup Flow
     val createdAt: String
 )
 

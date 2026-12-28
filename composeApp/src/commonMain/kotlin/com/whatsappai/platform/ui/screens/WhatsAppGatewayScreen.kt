@@ -239,20 +239,61 @@ fun HumanHandoffTicketsTab() {
 
 @Composable
 fun PhoneNumbersTab() {
-    Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Text("Connected Meta WhatsApp Phone Numbers", fontWeight = FontWeight.Bold)
-            Spacer(modifier = Modifier.height(12.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text("+234 809 000 1122 (BrightTech Main Sales)", fontWeight = FontWeight.SemiBold)
-                    Text("WABA ID: 109283746501928 | Quality Rating: GREEN", style = MaterialTheme.typography.bodySmall)
+    Column(modifier = Modifier.fillMaxWidth()) {
+        // Meta App & Marketing API Configuration Card
+        Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+            Column(modifier = Modifier.padding(20.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text("Meta Developer App Configuration", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text("App Name: Awajimaa App • App ID: 1001786425162118 • Status: PUBLISHED", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                    }
+                    Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = RoundedCornerShape(16.dp)) {
+                        Text("Meta Verified & Live", style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+                    }
                 }
-                Button(onClick = {}) { Text("Manage Webhooks") }
+                Spacer(modifier = Modifier.height(12.dp))
+                Divider()
+                Spacer(modifier = Modifier.height(12.dp))
+                
+                Text("Meta Marketing API & Lead Generation Integration:", fontWeight = FontWeight.SemiBold)
+                Spacer(modifier = Modifier.height(6.dp))
+                Text("• Capture & Manage Ad Leads: Automatic Une AI WhatsApp outreach on Click-to-WhatsApp ad leads", style = MaterialTheme.typography.bodySmall)
+                Text("• Create & Manage Ads API: Launch Meta Click-to-WhatsApp campaigns directly from Awajimaa", style = MaterialTheme.typography.bodySmall)
+                Text("• Measure Ad Performance API: Real-time ROI analytics on ad spend vs. Une AI sales orders", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Organization Phone Connection & Embedded Signup Card
+        Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+            Column(modifier = Modifier.padding(20.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Organization WhatsApp Business Numbers", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Button(onClick = {}) { Text("+ Connect via Meta Embedded Signup") }
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text("+234 809 000 1122 (BrightTech Main Sales Number)", fontWeight = FontWeight.SemiBold)
+                        Text("WABA ID: 109283746501928 | Quality Rating: GREEN | Status: CONNECTED", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                    }
+                    OutlinedButton(onClick = {}) { Text("Manage Webhooks") }
+                }
             }
         }
     }
