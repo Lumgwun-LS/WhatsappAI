@@ -44,12 +44,37 @@ enum class MetaIntegrationType {
 }
 
 @Serializable
+enum class MetaWebhookField(val fieldName: String) {
+    MESSAGES("messages"),
+    MESSAGE_TEMPLATE_STATUS_UPDATE("message_template_status_update"),
+    ACCOUNT_ALERTS("account_alerts"),
+    ACCOUNT_REVIEW_UPDATE("account_review_update"),
+    ACCOUNT_UPDATE("account_update"),
+    BUSINESS_CAPABILITY_UPDATE("business_capability_update"),
+    CALLS("calls"),
+    PAYMENT_CONFIGURATION_UPDATE("payment_configuration_update"),
+    PHONE_NUMBER_NAME_UPDATE("phone_number_name_update"),
+    PHONE_NUMBER_QUALITY_UPDATE("phone_number_quality_update"),
+    SECURITY("security"),
+    SMB_APP_STATE_SYNC("smb_app_state_sync"),
+    SMB_MESSAGE_ECHOES("smb_message_echoes")
+}
+
+@Serializable
 data class MetaAppConfig(
     val faceBookAppId: String = "FaceBook_App_ID", // Loaded from gradle.properties (FaceBook_App_ID)
     val faceBookAppToken: String? = "FaceBook_App_Token", // Loaded from gradle.properties (FaceBook_App_Token)
     val appName: String = "Awajimaa App",
     val integrationType: MetaIntegrationType = MetaIntegrationType.BECOME_A_PARTNER_TECH_PROVIDER,
     val webhookVerifyToken: String = "awajimaa_whatsapp_webhook_secret_2026",
+    val subscribedWebhookFields: List<MetaWebhookField> = listOf(
+        MetaWebhookField.MESSAGES,
+        MetaWebhookField.MESSAGE_TEMPLATE_STATUS_UPDATE,
+        MetaWebhookField.ACCOUNT_UPDATE,
+        MetaWebhookField.BUSINESS_CAPABILITY_UPDATE,
+        MetaWebhookField.PHONE_NUMBER_QUALITY_UPDATE,
+        MetaWebhookField.CALLS
+    ),
     val isMarketingApiLeadCaptureEnabled: Boolean = true, // Capture & manage ad leads with Marketing API
     val isMetaAdsManagerEnabled: Boolean = true,          // Create & manage ads with Marketing API
     val isAdPerformanceAnalyticsEnabled: Boolean = true   // Measure ad performance data with Marketing API

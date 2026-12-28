@@ -288,12 +288,12 @@ fun PhoneNumbersTab() {
                 Divider()
                 Spacer(modifier = Modifier.height(16.dp))
 
-                Text("Meta Webhook Verification Settings:", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text("Meta Webhook Verification & Field Subscriptions:", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(6.dp))
                 Text("Callback URL: https://api.awajimaa.com/api/v1/whatsapp/webhook", fontWeight = FontWeight.SemiBold)
                 Text("Verify Token: awajimaa_whatsapp_webhook_secret_2026", fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(6.dp))
-                Text("Note: Meta requires the endpoint to return HTTP 200 plain text matching hub.challenge.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
+                Text("Subscribed Meta Fields: messages, message_template_status_update, account_update, calls, smb_app_state_sync, smb_message_echoes", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
             }
         }
 
