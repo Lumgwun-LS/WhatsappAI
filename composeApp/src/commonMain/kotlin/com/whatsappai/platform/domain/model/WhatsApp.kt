@@ -38,10 +38,17 @@ enum class TemplateCategory {
 }
 
 @Serializable
+enum class MetaIntegrationType {
+    BECOME_A_PARTNER_TECH_PROVIDER, // Onboards client accounts & organizations via Meta Embedded Signup
+    INTEGRATE_WITH_DIRECT_API       // Direct integration using Awajimaa's own business phone number
+}
+
+@Serializable
 data class MetaAppConfig(
     val faceBookAppId: String = "FaceBook_App_ID", // Loaded from gradle.properties (FaceBook_App_ID)
     val faceBookAppToken: String? = "FaceBook_App_Token", // Loaded from gradle.properties (FaceBook_App_Token)
     val appName: String = "Awajimaa App",
+    val integrationType: MetaIntegrationType = MetaIntegrationType.BECOME_A_PARTNER_TECH_PROVIDER,
     val webhookVerifyToken: String = "awajimaa_whatsapp_webhook_secret_2026",
     val isMarketingApiLeadCaptureEnabled: Boolean = true, // Capture & manage ad leads with Marketing API
     val isMetaAdsManagerEnabled: Boolean = true,          // Create & manage ads with Marketing API
