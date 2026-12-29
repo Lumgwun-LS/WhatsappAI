@@ -1,4 +1,4 @@
-# Cloudflare Pages Official 3-Step Direct Upload API Script
+# Cloudflare Pages Direct Upload REST API Script (Correct Multipart Encoding)
 Write-Output "=========================================================="
 Write-Output " Deploying web_landing assets to Cloudflare Pages "
 Write-Output " Project: bizsupport | Domain: bizsupport.awajimaa.com "
@@ -22,82 +22,84 @@ $stylePath = "C:\Users\pc\AndroidStudioProjects\WhatsappAI\web_landing\style.css
 $indexBytes = [System.IO.File]::ReadAllBytes($indexPath)
 $styleBytes = [System.IO.File]::ReadAllBytes($stylePath)
 
-# Calculate 32-char MD5 hashes required by Cloudflare Direct Upload API
+# Calculate 32-char MD5 hashes
 $md5 = [System.Security.Cryptography.MD5]::Create()
 $indexHash = [System.BitConverter]::ToString($md5.ComputeHash($indexBytes)).Replace("-","").ToLower()
 $styleHash = [System.BitConverter]::ToString($md5.ComputeHash($styleBytes)).Replace("-","").ToLower()
 
-$authHeaders = @{
-    "Authorization" = "Bearer $token"
-    "Content-Type"  = "application/json"
-}
-
-# Step 1: Check Missing Assets
-Write-Output "`n[Step 1/3] Checking missing assets with Cloudflare..."
-$checkBody = @{ hashes = @($indexHash, $styleHash) } | ConvertTo-Json
-$missingRes = Invoke-RestMethod -Uri "https://api.cloudflare.com/client/v4/accounts/$accountId/pages/assets/check-missing" -Method Post -Headers $authHeaders -Body $checkBody
-
-Write-Output "Missing assets count: $($missingRes.result.Count)"
-
-# Step 2: Upload Missing Assets
-if ($missingRes.result.Count -gt 0) {
-    Write-Output "`n[Step 2/3] Uploading asset payloads to Cloudflare..."
-    $uploadPayload = @(
-        @{
-            key = $indexHash
-            value = [System.Convert]::ToBase64String($indexBytes)
-            base64 = $true
-            metadata = @{ contentType = "text/html" }
-        },
-        @{
-            key = $styleHash
-            value = [System.Convert]::ToBase64String($styleBytes)
-            base64 = $true
-            metadata = @{ contentType = "text/css" }
-        }
-    ) | ConvertTo-Json -Depth 5
-
-    $uploadRes = Invoke-RestMethod -Uri "https://api.cloudflare.com/client/v4/accounts/$accountId/pages/assets/upload" -Method Post -Headers $authHeaders -Body $uploadPayload
-    Write-Output "Asset upload response: $($uploadRes.success)"
-} else {
-    Write-Output "Assets already cached on Cloudflare."
-}
-
-# Step 3: Create Deployment with Manifest
-Write-Output "`n[Step 3/3] Creating Cloudflare Pages deployment..."
 $manifestJson = @{
     "/index.html" = $indexHash
     "/style.css"  = $styleHash
 } | ConvertTo-Json -Compress
 
-$boundary = "---------------------------" + [System.Guid]::NewGuid().ToString("N")
-$LF = "`r`n"
-$bodyLines = @()
-$bodyLines += "--$boundary"
-$bodyLines += 'Content-Disposition: form-data; name="manifest"'
-$bodyLines += 'Content-Type: application/json'
-$bodyLines += ''
-$bodyLines += $manifestJson
-$bodyLines += "--$boundary--"
-$multipartPayload = $bodyLines -join $LF
+# Construct Binary Multipart Request
+$boundary = "----CloudflarePagesBoundary" + [System.Guid]::NewGuid().ToString("N")
+$encoding = [System.Text.Encoding]::UTF8
 
-$multipartHeaders = @{
+$stream = New-Object System.IO.MemoryStream
+
+function Write-String($str) {
+    $bytes = $encoding.GetBytes($str)
+    $stream.Write($bytes, 0, $bytes.Length)
+}
+
+function Write-Bytes($bytes) {
+    $stream.Write($bytes, 0, $bytes.Length)
+}
+
+# 1. Manifest part
+Write-String("--$boundary`r`n")
+Write-String("Content-Disposition: form-data; name=`"manifest`"`r`n")
+Write-String("Content-Type: application/json`r`n`r`n")
+Write-String("$manifestJson`r`n")
+
+# 2. /index.html part (Field name must be /index.html matching manifest key)
+Write-String("--$boundary`r`n")
+Write-String("Content-Disposition: form-data; name=`"/index.html`"; filename=`"index.html`"`r`n")
+Write-String("Content-Type: text/html`r`n`r`n")
+Write-Bytes($indexBytes)
+Write-String("`r`n")
+
+# 3. /style.css part (Field name must be /style.css matching manifest key)
+Write-String("--$boundary`r`n")
+Write-String("Content-Disposition: form-data; name=`"/style.css`"; filename=`"style.css`"`r`n")
+Write-String("Content-Type: text/css`r`n`r`n")
+Write-Bytes($styleBytes)
+Write-String("`r`n")
+
+Write-String("--$boundary--`r`n")
+
+$payloadBytes = $stream.ToArray()
+$stream.Close()
+
+$headers = @{
     "Authorization" = "Bearer $token"
-    "Content-Type"  = "multipart/form-data; boundary=$boundary"
 }
 
 try {
-    $deployRes = Invoke-RestMethod -Uri "https://api.cloudflare.com/client/v4/accounts/$accountId/pages/projects/$projectName/deployments" -Method Post -Headers $multipartHeaders -Body $multipartPayload
+    $request = [System.Net.HttpWebRequest]::Create("https://api.cloudflare.com/client/v4/accounts/$accountId/pages/projects/$projectName/deployments")
+    $request.Method = "POST"
+    $request.ContentType = "multipart/form-data; boundary=$boundary"
+    $request.Headers.Add("Authorization", "Bearer $token")
+    $request.ContentLength = $payloadBytes.Length
+
+    $reqStream = $request.GetRequestStream()
+    $reqStream.Write($payloadBytes, 0, $payloadBytes.Length)
+    $reqStream.Close()
+
+    $response = $request.GetResponse()
+    $reader = New-Object System.IO.StreamReader($response.GetResponseStream())
+    $resText = $reader.ReadToEnd()
+
     Write-Output "`n=========================================================="
     Write-Output "  ✅ DEPLOYMENT SUCCESSFUL!"
-    Write-Output "  Deployment URL: $($deployRes.result.url)"
-    Write-Output "  Live Subdomain: https://bizsupport.pages.dev"
+    Write-Output "  Cloudflare Response: $resText"
     Write-Output "  Live Custom Domain: https://bizsupport.awajimaa.com"
     Write-Output "=========================================================="
 } catch {
     Write-Output "Deployment error: $_"
     if ($_.Exception.Response) {
         $reader = New-Object System.IO.StreamReader($_.Exception.Response.GetResponseStream())
-        Write-Output "Error Response: $($reader.ReadToEnd())"
+        Write-Output "Error Body: $($reader.ReadToEnd())"
     }
 }
