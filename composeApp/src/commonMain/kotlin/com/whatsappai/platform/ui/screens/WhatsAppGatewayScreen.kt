@@ -289,10 +289,13 @@ fun PhoneNumbersTab() {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Organization WhatsApp Business Numbers", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Button(onClick = {}) { Text("+ Connect via Meta Embedded Signup") }
+                    Column {
+                        Text("Organization Official WhatsApp Number Setup", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text("Connect your business's existing official WhatsApp number in 30 seconds via Meta Embedded Signup", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                    }
+                    Button(onClick = {}) { Text("+ Connect Official Number (1-Click)") }
                 }
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -300,11 +303,21 @@ fun PhoneNumbersTab() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text("+234 809 000 1122 (BrightTech Main Sales Number)", fontWeight = FontWeight.SemiBold)
-                        Text("WABA ID: 109283746501928 | Quality Rating: GREEN | Status: CONNECTED", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                        Text("+234 809 000 1122 (BrightTech Official WhatsApp Sales Number)", fontWeight = FontWeight.Bold)
+                        Text("WABA ID: 109283746501928 | Rating: GREEN | Coexistence Mode: ACTIVE | Une AI Engine: ACTIVE", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                     }
-                    OutlinedButton(onClick = {}) { Text("Manage Webhooks") }
+                    OutlinedButton(onClick = {}) { Text("Number Settings & Porting") }
                 }
+
+                Spacer(modifier = Modifier.height(16.dp))
+                Divider()
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Text("How Organization Official Numbers Work with Une AI:", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.height(6.dp))
+                Text("1. Meta Embedded Signup: Organizations log in with Meta Business Manager to link their official phone number to Awajimaa App (ID: 1001786425162118).", style = MaterialTheme.typography.bodySmall)
+                Text("2. WhatsApp Coexistence Mode: Businesses can keep using their mobile WhatsApp Business app while Une AI handles automated 24/7 sales & support in the cloud.", style = MaterialTheme.typography.bodySmall)
+                Text("3. Number Porting / Migration: Existing WhatsApp numbers from personal accounts or legacy providers can be ported seamlessly without losing quality rating.", style = MaterialTheme.typography.bodySmall)
             }
         }
     }
