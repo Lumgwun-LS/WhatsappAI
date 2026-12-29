@@ -166,16 +166,19 @@ body {
     animation: softFloat 8s infinite ease-in-out;
 }
 
-/* Header Navbar */
+/* Header Navbar (Always Visible & Sticky) */
 .navbar {
     position: sticky;
     top: 0;
     background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-color);
-    z-index: 1000;
+    z-index: 10000;
     padding: 14px 0;
     box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
 }
 .nav-container {
     display: flex;
