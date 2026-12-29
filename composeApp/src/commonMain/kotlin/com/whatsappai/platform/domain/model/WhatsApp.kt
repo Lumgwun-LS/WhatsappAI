@@ -61,12 +61,48 @@ enum class MetaWebhookField(val fieldName: String) {
 }
 
 @Serializable
+enum class MetaPermissionScope(val permissionString: String) {
+    WHATSAPP_BUSINESS_MESSAGING("whatsapp_business_messaging"),
+    WHATSAPP_BUSINESS_MANAGEMENT("whatsapp_business_management"),
+    WHATSAPP_BUSINESS_MANAGE_EVENTS("whatsapp_business_manage_events"),
+    PAGES_MESSAGING("pages_messaging"),
+    PAGES_READ_ENGAGEMENT("pages_read_engagement"),
+    PAGES_MANAGE_METADATA("pages_manage_metadata"),
+    PAGES_SHOW_LIST("pages_show_list"),
+    LEADS_RETRIEVAL("leads_retrieval"),
+    THREADS_BASIC("threads_basic"),
+    CATALOG_MANAGEMENT("catalog_management"),
+    INSTAGRAM_BASIC("instagram_basic"),
+    LIVE_VIDEO_API("Live Video API"),
+    MANAGE_APP_SOLUTION("manage_app_solution"),
+    BUSINESS_MANAGEMENT("business_management"),
+    ADS_MCP_MANAGEMENT("ads_mcp_management"),
+    ADS_MANAGEMENT("ads_management"),
+    ADS_READ("ads_read"),
+    EMAIL("email")
+}
+
+@Serializable
 data class MetaAppConfig(
     val faceBookAppId: String = "FaceBook_App_ID", // Loaded from gradle.properties (FaceBook_App_ID)
     val faceBookAppToken: String? = "FaceBook_App_Token", // Loaded from gradle.properties (FaceBook_App_Token)
     val appName: String = "Awajimaa App",
     val integrationType: MetaIntegrationType = MetaIntegrationType.BECOME_A_PARTNER_TECH_PROVIDER,
     val webhookVerifyToken: String = "awajimaa_whatsapp_webhook_secret_2026",
+    val activeMetaPermissions: List<MetaPermissionScope> = listOf(
+        MetaPermissionScope.WHATSAPP_BUSINESS_MESSAGING,
+        MetaPermissionScope.WHATSAPP_BUSINESS_MANAGEMENT,
+        MetaPermissionScope.PAGES_MESSAGING,
+        MetaPermissionScope.PAGES_READ_ENGAGEMENT,
+        MetaPermissionScope.LEADS_RETRIEVAL,
+        MetaPermissionScope.THREADS_BASIC,
+        MetaPermissionScope.CATALOG_MANAGEMENT,
+        MetaPermissionScope.INSTAGRAM_BASIC,
+        MetaPermissionScope.LIVE_VIDEO_API,
+        MetaPermissionScope.MANAGE_APP_SOLUTION,
+        MetaPermissionScope.BUSINESS_MANAGEMENT,
+        MetaPermissionScope.EMAIL
+    ),
     val subscribedWebhookFields: List<MetaWebhookField> = listOf(
         MetaWebhookField.MESSAGES,
         MetaWebhookField.MESSAGE_TEMPLATE_STATUS_UPDATE,
