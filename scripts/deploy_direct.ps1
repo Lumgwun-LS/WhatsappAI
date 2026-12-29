@@ -1,4 +1,4 @@
-# Cloudflare Pages Direct Upload REST API Script (32-char MD5 hashes)
+# Cloudflare Pages Official 3-Step Direct Upload API Script
 Write-Output "=========================================================="
 Write-Output " Deploying web_landing assets to Cloudflare Pages "
 Write-Output " Project: bizsupport | Domain: bizsupport.awajimaa.com "
@@ -27,55 +27,77 @@ $md5 = [System.Security.Cryptography.MD5]::Create()
 $indexHash = [System.BitConverter]::ToString($md5.ComputeHash($indexBytes)).Replace("-","").ToLower()
 $styleHash = [System.BitConverter]::ToString($md5.ComputeHash($styleBytes)).Replace("-","").ToLower()
 
-# Build Manifest JSON
-$manifest = @{
+$authHeaders = @{
+    "Authorization" = "Bearer $token"
+    "Content-Type"  = "application/json"
+}
+
+# Step 1: Check Missing Assets
+Write-Output "`n[Step 1/3] Checking missing assets with Cloudflare..."
+$checkBody = @{ hashes = @($indexHash, $styleHash) } | ConvertTo-Json
+$missingRes = Invoke-RestMethod -Uri "https://api.cloudflare.com/client/v4/accounts/$accountId/pages/assets/check-missing" -Method Post -Headers $authHeaders -Body $checkBody
+
+Write-Output "Missing assets count: $($missingRes.result.Count)"
+
+# Step 2: Upload Missing Assets
+if ($missingRes.result.Count -gt 0) {
+    Write-Output "`n[Step 2/3] Uploading asset payloads to Cloudflare..."
+    $uploadPayload = @(
+        @{
+            key = $indexHash
+            value = [System.Convert]::ToBase64String($indexBytes)
+            base64 = $true
+            metadata = @{ contentType = "text/html" }
+        },
+        @{
+            key = $styleHash
+            value = [System.Convert]::ToBase64String($styleBytes)
+            base64 = $true
+            metadata = @{ contentType = "text/css" }
+        }
+    ) | ConvertTo-Json -Depth 5
+
+    $uploadRes = Invoke-RestMethod -Uri "https://api.cloudflare.com/client/v4/accounts/$accountId/pages/assets/upload" -Method Post -Headers $authHeaders -Body $uploadPayload
+    Write-Output "Asset upload response: $($uploadRes.success)"
+} else {
+    Write-Output "Assets already cached on Cloudflare."
+}
+
+# Step 3: Create Deployment with Manifest
+Write-Output "`n[Step 3/3] Creating Cloudflare Pages deployment..."
+$manifestJson = @{
     "/index.html" = $indexHash
     "/style.css"  = $styleHash
-} | ConvertTo-Json
+} | ConvertTo-Json -Compress
 
-# Construct Multipart Form Data
 $boundary = "---------------------------" + [System.Guid]::NewGuid().ToString("N")
 $LF = "`r`n"
 $bodyLines = @()
-
-# Add manifest part
 $bodyLines += "--$boundary"
 $bodyLines += 'Content-Disposition: form-data; name="manifest"'
 $bodyLines += 'Content-Type: application/json'
 $bodyLines += ''
-$bodyLines += $manifest
-
-# Add file parts keyed by MD5 hash
-$bodyLines += "--$boundary"
-$bodyLines += "Content-Disposition: form-data; name=`"$indexHash`"; filename=`"index.html`""
-$bodyLines += 'Content-Type: text/html'
-$bodyLines += ''
-$bodyLines += [System.Text.Encoding]::UTF8.GetString($indexBytes)
-
-$bodyLines += "--$boundary"
-$bodyLines += "Content-Disposition: form-data; name=`"$styleHash`"; filename=`"style.css`""
-$bodyLines += 'Content-Type: text/css'
-$bodyLines += ''
-$bodyLines += [System.Text.Encoding]::UTF8.GetString($styleBytes)
-
+$bodyLines += $manifestJson
 $bodyLines += "--$boundary--"
-$bodyPayload = $bodyLines -join $LF
+$multipartPayload = $bodyLines -join $LF
 
-$headers = @{
+$multipartHeaders = @{
     "Authorization" = "Bearer $token"
     "Content-Type"  = "multipart/form-data; boundary=$boundary"
 }
 
 try {
-    $response = Invoke-RestMethod -Uri "https://api.cloudflare.com/client/v4/accounts/$accountId/pages/projects/$projectName/deployments" -Method Post -Headers $headers -Body $bodyPayload
-    Write-Output "✅ DEPLOYMENT SUCCESSFUL!"
-    Write-Output "Deployment URL: $($response.result.url)"
-    Write-Output "Live Subdomain: https://bizsupport.pages.dev"
-    Write-Output "Live Custom Domain: https://bizsupport.awajimaa.com"
+    $deployRes = Invoke-RestMethod -Uri "https://api.cloudflare.com/client/v4/accounts/$accountId/pages/projects/$projectName/deployments" -Method Post -Headers $multipartHeaders -Body $multipartPayload
+    Write-Output "`n=========================================================="
+    Write-Output "  ✅ DEPLOYMENT SUCCESSFUL!"
+    Write-Output "  Deployment URL: $($deployRes.result.url)"
+    Write-Output "  Live Subdomain: https://bizsupport.pages.dev"
+    Write-Output "  Live Custom Domain: https://bizsupport.awajimaa.com"
+    Write-Output "=========================================================="
 } catch {
-    Write-Output "Deployment Exception: $_"
+    Write-Output "Deployment error: $_"
     if ($_.Exception.Response) {
         $reader = New-Object System.IO.StreamReader($_.Exception.Response.GetResponseStream())
-        Write-Output "Response Error Body: $($reader.ReadToEnd())"
+        Write-Output "Error Response: $($reader.ReadToEnd())"
     }
 }
