@@ -1,4 +1,4 @@
-/* Custom Styling for Biz Support AI (Une AI Landing Page) */
+/* Styling & Animations for Biz Support AI (Une AI Landing Page) */
 :root {
     --primary: #1877F2;
     --primary-dark: #0d5cb6;
@@ -43,53 +43,125 @@ body {
 .mt-30 { margin-top: 30px; }
 .alt-bg { background-color: var(--light-bg); }
 
-/* Subtle Keyframe Animations */
-@keyframes float {
+/* ==========================================================================
+   DYNAMIC KEYFRAME ANIMATIONS (Zoom In, Bounce In Left/Right/Top/Bottom)
+   ========================================================================== */
+
+/* 1. Zoom In */
+@keyframes zoomIn {
+    0% { opacity: 0; transform: scale(0.7); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* 2. Bounce In Left */
+@keyframes bounceInLeft {
+    0% { opacity: 0; transform: translateX(-120px); }
+    60% { opacity: 1; transform: translateX(15px); }
+    80% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+/* 3. Bounce In Right */
+@keyframes bounceInRight {
+    0% { opacity: 0; transform: translateX(120px); }
+    60% { opacity: 1; transform: translateX(-15px); }
+    80% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+/* 4. Bounce In Top */
+@keyframes bounceInTop {
+    0% { opacity: 0; transform: translateY(-90px); }
+    60% { opacity: 1; transform: translateY(12px); }
+    80% { transform: translateY(-4px); }
+    100% { transform: translateY(0); }
+}
+
+/* 5. Bounce In Bottom */
+@keyframes bounceInBottom {
+    0% { opacity: 0; transform: translateY(90px); }
+    60% { opacity: 1; transform: translateY(-12px); }
+    80% { transform: translateY(4px); }
+    100% { transform: translateY(0); }
+}
+
+/* Subtle Continuous Float & Pulse */
+@keyframes softFloat {
     0% { transform: translateY(0px); }
-    50% { transform: translateY(-3px); }
+    50% { transform: translateY(-4px); }
     100% { transform: translateY(0px); }
 }
 
-@keyframes floatOrbs {
-    0% { transform: translate(0, 0); }
-    50% { transform: translate(8px, -6px); }
-    100% { transform: translate(0, 0); }
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(24, 119, 242, 0.4); }
+    70% { box-shadow: 0 0 0 12px rgba(24, 119, 242, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(24, 119, 242, 0); }
 }
 
-/* Background Glowing Orbs (Soft Ambient) */
+/* Scroll Reveal Triggers */
+.anim-trigger {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.anim-trigger.anim-active.anim-zoom {
+    animation: zoomIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.anim-trigger.anim-active.anim-bounce-left {
+    animation: bounceInLeft 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.anim-trigger.anim-active.anim-bounce-right {
+    animation: bounceInRight 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.anim-trigger.anim-active.anim-bounce-top {
+    animation: bounceInTop 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.anim-trigger.anim-active.anim-bounce-bottom {
+    animation: bounceInBottom 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Stagger Delays */
+.delay-1 { animation-delay: 0.1s !important; }
+.delay-2 { animation-delay: 0.2s !important; }
+.delay-3 { animation-delay: 0.3s !important; }
+.delay-4 { animation-delay: 0.4s !important; }
+
+/* Background Glowing Orbs */
 .animated-bg-orb {
     position: absolute;
     border-radius: 50%;
     filter: blur(100px);
-    opacity: 0.08;
+    opacity: 0.12;
     z-index: 1;
     pointer-events: none;
 }
 
 .orb-1 {
-    width: 320px;
-    height: 320px;
+    width: 350px;
+    height: 350px;
     background: var(--primary);
     top: -50px;
     left: -50px;
-    animation: floatOrbs 20s infinite ease-in-out;
 }
 
 .orb-2 {
-    width: 280px;
-    height: 280px;
+    width: 300px;
+    height: 300px;
     background: var(--whatsapp-green);
     top: 200px;
     right: -50px;
-    animation: floatOrbs 24s infinite ease-in-out reverse;
 }
 
 .pulse-animation {
-    box-shadow: 0 0 0 4px rgba(24, 119, 242, 0.08);
+    animation: pulseGlow 3s infinite;
 }
 
 .float-animation {
-    animation: float 10s infinite ease-in-out;
+    animation: softFloat 8s infinite ease-in-out;
 }
 
 /* Compact Navbar */
@@ -175,17 +247,17 @@ body {
     border-radius: 8px;
     text-decoration: none;
     font-size: 13px;
-    transition: all 0.2s;
+    transition: all 0.25s ease-in-out;
     cursor: pointer;
 }
 .btn-primary { background: var(--primary); color: white; border: none; }
-.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+.btn-primary:hover { background: var(--primary-dark); transform: scale(1.03); }
 .btn-outline { border: 1px solid var(--border-color); color: var(--text-dark); background: transparent; }
 .btn-outline:hover { background: var(--light-bg); }
 .btn-large { padding: 12px 24px; font-size: 15px; border-radius: 10px; }
 .btn-secondary { background: var(--dark-bg); color: white; }
 .glow-btn {
-    box-shadow: 0 4px 15px rgba(24, 119, 242, 0.35);
+    box-shadow: 0 4px 18px rgba(24, 119, 242, 0.4);
 }
 
 /* Hero Section */
@@ -234,7 +306,7 @@ body {
     margin-bottom: 50px;
 }
 
-/* Hero Dashboard Preview & Glassmorphism */
+/* Hero Dashboard Preview */
 .hero-dashboard-preview {
     background: var(--dark-bg);
     border-radius: 16px;
@@ -281,13 +353,13 @@ body {
 .glass-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
 .glass-card p { font-size: 13px; color: #94A3B8; }
 
-/* Subtle Hover Cards */
+/* Hover Cards */
 .hover-card {
-    transition: all 0.25s ease-in-out;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 .hover-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.08);
     border-color: var(--primary);
 }
 
