@@ -1,0 +1,62 @@
+name: Publish landing page (bizsupport.awajimaa.com)
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "web_landing/**"
+      - ".github/workflows/deploy-landing.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never let an older publish finish after a newer one.
+concurrency:
+  group: deploy-landing
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Manual runs from other branches must not replace the live site.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check the Cloudflare keys are set
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under Settings > Secrets and variables > Actions. The live site has not been changed."
+            exit 1
+          fi
+
+      - name: Publish to Cloudflare Pages
+        run: npx --yes wrangler@4.148.0 pages deploy web_landing --project-name bizsupport --branch main
+
+      # Cloudflare can accept a broken upload, so confirm the live files match the code.
+      - name: Check the live site
+        run: |
+          check() {
+            for file in index.html style.css app.js; do
+              path="$file"
+              if [ "$file" = index.html ]; then path=""; fi
+              curl -fsS --max-time 20 "https://bizsupport.pages.dev/$path?check=$RANDOM" -o live || return 1
+              cmp -s live "web_landing/$file" || return 1
+            done
+            curl -fsS --max-time 20 -o /dev/null https://bizsupport.awajimaa.com/
+          }
+          for attempt in 1 2 3 4 5 6; do
+            if check; then echo "The live site is up and matches the code."; exit 0; fi
+            sleep 10
+          done
+          echo "::error::The live site is down or out of date. In Cloudflare, open bizsupport > Deployments and roll back to the last working one."
+          exit 1
