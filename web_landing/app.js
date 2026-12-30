@@ -1,13 +1,5 @@
 // Biz Support AI — Expressive Scroll Reveal & Animation Observer
 document.addEventListener('DOMContentLoaded', () => {
-    // Clerk sends visitors back with ?signed_in=1 (see redirect_url on the auth links)
-    const url = new URL(window.location.href);
-    if (url.searchParams.has('signed_in')) {
-        document.getElementById('signed-in-notice').hidden = false;
-        url.searchParams.delete('signed_in');
-        window.history.replaceState(null, '', url);
-    }
-
     document.documentElement.classList.add('anim-ready');
 
     const observerOptions = {
