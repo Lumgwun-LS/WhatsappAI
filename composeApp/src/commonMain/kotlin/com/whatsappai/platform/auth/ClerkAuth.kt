@@ -13,8 +13,10 @@ data class ClerkProfile(
     val imageUrl: String? = null,
     val phone: String? = null,
     val sessionToken: String? = null,
-    val provider: String = "Clerk",
-    val syncedAt: Long = 0L
+    val isSuperAdmin: Boolean = false,
+    val isMinistryAdmin: Boolean = false,
+    val provider: String = "Awajimaa Clerk SSO",
+    val syncedAt: Long = System.currentTimeMillis()
 )
 
 interface ClerkAuthHandler {
@@ -22,6 +24,9 @@ interface ClerkAuthHandler {
     fun signOut(onResult: (Boolean) -> Unit)
     fun getCurrentProfile(): ClerkProfile?
 }
+
+const val AWA_ACCOUNTS_ORIGIN = "https://accounts.awajimaa.com"
+const val AWA_API_BASE = "https://api.awajimaaai.com/api"
 
 @Composable
 expect fun rememberClerkAuthHandler(): ClerkAuthHandler

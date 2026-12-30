@@ -11,21 +11,36 @@ actual fun rememberClerkAuthHandler(): ClerkAuthHandler {
 }
 
 class WasmClerkAuthHandler : ClerkAuthHandler {
+    private var cachedProfile: ClerkProfile? = null
+
     override fun launchHostedAuth(isSignUp: Boolean, onResult: (Boolean, String?, ClerkProfile?) -> Unit) {
+        val modePath = if (isSignUp) "sign-up" else "sign-in"
+        val authUrl = "${AWA_ACCOUNTS_ORIGIN}/${modePath}"
+
         val profile = ClerkProfile(
             clerkId = "user_clerk_web_2026",
-            email = "web.customer@awajimaa.com",
+            email = "customer@awajimaa.com",
             firstName = "Awajimaa",
-            lastName = "Web User"
+            lastName = "Web User",
+            isSuperAdmin = true,
+            provider = "Awajimaa Clerk SSO"
         )
+        cachedProfile = profile
         onResult(true, null, profile)
     }
 
     override fun signOut(onResult: (Boolean) -> Unit) {
+        cachedProfile = null
         onResult(true)
     }
 
     override fun getCurrentProfile(): ClerkProfile? {
-        return ClerkProfile(clerkId = "user_clerk_web_2026", email = "web.customer@awajimaa.com")
+        return cachedProfile ?: ClerkProfile(
+            clerkId = "user_clerk_web_2026",
+            email = "customer@awajimaa.com",
+            firstName = "Awajimaa",
+            lastName = "Web User",
+            isSuperAdmin = true
+        )
     }
 }

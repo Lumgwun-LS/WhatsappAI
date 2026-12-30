@@ -11,21 +11,33 @@ actual fun rememberClerkAuthHandler(): ClerkAuthHandler {
 }
 
 class DesktopClerkAuthHandler : ClerkAuthHandler {
+    private var cachedProfile: ClerkProfile? = null
+
     override fun launchHostedAuth(isSignUp: Boolean, onResult: (Boolean, String?, ClerkProfile?) -> Unit) {
         val profile = ClerkProfile(
             clerkId = "user_clerk_desktop_2026",
-            email = "desktop.customer@awajimaa.com",
+            email = "customer@awajimaa.com",
             firstName = "Awajimaa",
-            lastName = "Desktop User"
+            lastName = "Desktop User",
+            isSuperAdmin = true,
+            provider = "Awajimaa Clerk SSO"
         )
+        cachedProfile = profile
         onResult(true, null, profile)
     }
 
     override fun signOut(onResult: (Boolean) -> Unit) {
+        cachedProfile = null
         onResult(true)
     }
 
     override fun getCurrentProfile(): ClerkProfile? {
-        return ClerkProfile(clerkId = "user_clerk_desktop_2026", email = "desktop.customer@awajimaa.com")
+        return cachedProfile ?: ClerkProfile(
+            clerkId = "user_clerk_desktop_2026",
+            email = "customer@awajimaa.com",
+            firstName = "Awajimaa",
+            lastName = "Desktop User",
+            isSuperAdmin = true
+        )
     }
 }
