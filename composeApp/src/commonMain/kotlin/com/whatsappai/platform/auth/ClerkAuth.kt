@@ -53,7 +53,7 @@ data class ClerkProfile(
     val isOnboardingComplete: Boolean = true,
     val isBiometricEnabled: Boolean = true,
     val provider: String = "Awajimaa Clerk SSO",
-    val syncedAt: Long = System.currentTimeMillis()
+    val syncedAt: Long = 0L
 )
 
 @Serializable
