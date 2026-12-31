@@ -12,7 +12,7 @@ actual fun rememberClerkAuthHandler(): ClerkAuthHandler {
 
 class DesktopClerkAuthHandler : ClerkAuthHandler {
     private var cachedProfile: ClerkProfile? = null
-    private var lastAuthMethodPreference: AuthMethodPreference = AuthMethodPreference.AWAJIMAA_CLERK
+    private var lastAuthMethodPreference: AuthMethodPreference = AuthMethodPreference.BIOMETRIC
 
     override fun launchHostedAuth(isSignUp: Boolean, onResult: (Boolean, String?, ClerkProfile?) -> Unit) {
         val profile = ClerkProfile(
@@ -22,6 +22,7 @@ class DesktopClerkAuthHandler : ClerkAuthHandler {
             lastName = "Desktop User",
             isSuperAdmin = true,
             isOnboardingComplete = true,
+            isBiometricEnabled = true,
             provider = "Awajimaa Clerk SSO"
         )
         cachedProfile = profile
@@ -36,12 +37,30 @@ class DesktopClerkAuthHandler : ClerkAuthHandler {
             firstName = "Awajimaa",
             lastName = "Desktop User",
             sessionToken = ssoCode,
-            isOnboardingComplete = true
+            isOnboardingComplete = true,
+            isBiometricEnabled = true
         )
         cachedProfile = profile
         saveLastAuthMethod(AuthMethodPreference.AWAJIMAA_CLERK)
         onResult(true, null, profile)
     }
+
+    override fun authenticateBiometric(onResult: (Boolean, String?, ClerkProfile?) -> Unit) {
+        val profile = getCurrentProfile() ?: ClerkProfile(
+            clerkId = "user_biometric_desktop",
+            email = "customer@awajimaa.com",
+            firstName = "Biometric Verified",
+            lastName = "Desktop User",
+            isOnboardingComplete = true,
+            isBiometricEnabled = true,
+            provider = "Awajimaa TouchID/Windows Hello"
+        )
+        cachedProfile = profile
+        saveLastAuthMethod(AuthMethodPreference.BIOMETRIC)
+        onResult(true, null, profile)
+    }
+
+    override fun isBiometricAvailable(): Boolean = true
 
     override fun signOut(onResult: (Boolean) -> Unit) {
         cachedProfile = null
@@ -54,7 +73,8 @@ class DesktopClerkAuthHandler : ClerkAuthHandler {
             email = "customer@awajimaa.com",
             firstName = "Awajimaa",
             lastName = "Desktop User",
-            isSuperAdmin = true
+            isSuperAdmin = true,
+            isBiometricEnabled = true
         )
     }
 

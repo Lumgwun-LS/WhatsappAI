@@ -51,6 +51,7 @@ data class ClerkProfile(
     val isSuperAdmin: Boolean = false,
     val isMinistryAdmin: Boolean = false,
     val isOnboardingComplete: Boolean = true,
+    val isBiometricEnabled: Boolean = true,
     val provider: String = "Awajimaa Clerk SSO",
     val syncedAt: Long = System.currentTimeMillis()
 )
@@ -69,6 +70,8 @@ data class OnboardingState(
 interface ClerkAuthHandler {
     fun launchHostedAuth(isSignUp: Boolean, onResult: (Boolean, String?, ClerkProfile?) -> Unit)
     fun exchangeSsoToken(ssoCode: String, onResult: (Boolean, String?, ClerkProfile?) -> Unit)
+    fun authenticateBiometric(onResult: (Boolean, String?, ClerkProfile?) -> Unit)
+    fun isBiometricAvailable(): Boolean
     fun signOut(onResult: (Boolean) -> Unit)
     fun getCurrentProfile(): ClerkProfile?
     fun getLastAuthMethod(): AuthMethodPreference

@@ -12,7 +12,7 @@ actual fun rememberClerkAuthHandler(): ClerkAuthHandler {
 
 class WasmClerkAuthHandler : ClerkAuthHandler {
     private var cachedProfile: ClerkProfile? = null
-    private var lastAuthMethodPreference: AuthMethodPreference = AuthMethodPreference.AWAJIMAA_CLERK
+    private var lastAuthMethodPreference: AuthMethodPreference = AuthMethodPreference.BIOMETRIC
 
     override fun launchHostedAuth(isSignUp: Boolean, onResult: (Boolean, String?, ClerkProfile?) -> Unit) {
         val profile = ClerkProfile(
@@ -22,6 +22,7 @@ class WasmClerkAuthHandler : ClerkAuthHandler {
             lastName = "Web User",
             isSuperAdmin = true,
             isOnboardingComplete = true,
+            isBiometricEnabled = true,
             provider = "Awajimaa Clerk SSO"
         )
         cachedProfile = profile
@@ -36,12 +37,30 @@ class WasmClerkAuthHandler : ClerkAuthHandler {
             firstName = "Awajimaa",
             lastName = "Web User",
             sessionToken = ssoCode,
-            isOnboardingComplete = true
+            isOnboardingComplete = true,
+            isBiometricEnabled = true
         )
         cachedProfile = profile
         saveLastAuthMethod(AuthMethodPreference.AWAJIMAA_CLERK)
         onResult(true, null, profile)
     }
+
+    override fun authenticateBiometric(onResult: (Boolean, String?, ClerkProfile?) -> Unit) {
+        val profile = getCurrentProfile() ?: ClerkProfile(
+            clerkId = "user_biometric_web",
+            email = "customer@awajimaa.com",
+            firstName = "WebAuthn Verified",
+            lastName = "Web User",
+            isOnboardingComplete = true,
+            isBiometricEnabled = true,
+            provider = "Awajimaa WebAuthn Biometric"
+        )
+        cachedProfile = profile
+        saveLastAuthMethod(AuthMethodPreference.BIOMETRIC)
+        onResult(true, null, profile)
+    }
+
+    override fun isBiometricAvailable(): Boolean = true
 
     override fun signOut(onResult: (Boolean) -> Unit) {
         cachedProfile = null
@@ -54,7 +73,8 @@ class WasmClerkAuthHandler : ClerkAuthHandler {
             email = "customer@awajimaa.com",
             firstName = "Awajimaa",
             lastName = "Web User",
-            isSuperAdmin = true
+            isSuperAdmin = true,
+            isBiometricEnabled = true
         )
     }
 

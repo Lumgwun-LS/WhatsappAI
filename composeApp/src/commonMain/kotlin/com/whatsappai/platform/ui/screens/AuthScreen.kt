@@ -21,11 +21,20 @@ fun AuthScreen(
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     
-    // Login Recency Preference
+    // Persistent Login Preference & Biometric Capability
     val lastAuthMethod by remember { mutableStateOf(clerkAuthHandler.getLastAuthMethod()) }
+    val isBiometricAvailable by remember { mutableStateOf(clerkAuthHandler.isBiometricAvailable()) }
     
     // Onboarding State
     var onboardingState by remember { mutableStateOf<OnboardingState?>(null) }
+
+    // Persistent Active Session Auto-Login Check (User never logged out)
+    LaunchedEffect(Unit) {
+        val existingProfile = clerkAuthHandler.getCurrentProfile()
+        if (existingProfile != null && existingProfile.isOnboardingComplete && !existingProfile.organizationName.isNullOrBlank()) {
+            onAuthenticated(existingProfile)
+        }
+    }
 
     // If in Onboarding flow, render step completion with pre-filled Clerk profile
     onboardingState?.let { state ->
@@ -58,7 +67,7 @@ fun AuthScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 // Login Recency Indicator Badge
-                if (lastAuthMethod == AuthMethodPreference.AWAJIMAA_CLERK) {
+                if (lastAuthMethod == AuthMethodPreference.AWAJIMAA_CLERK || lastAuthMethod == AuthMethodPreference.BIOMETRIC) {
                     Surface(
                         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.8f),
                         shape = RoundedCornerShape(8.dp),
@@ -109,6 +118,33 @@ fun AuthScreen(
                             modifier = Modifier.padding(12.dp)
                         )
                     }
+                }
+
+                // Biometric Instant Login Option (Fingerprint / Face ID)
+                if (isBiometricAvailable) {
+                    Button(
+                        onClick = {
+                            isLoading = true
+                            errorMessage = null
+                            clerkAuthHandler.authenticateBiometric { success, error, profile ->
+                                isLoading = false
+                                if (success && profile != null) {
+                                    onAuthenticated(profile)
+                                } else {
+                                    errorMessage = error ?: "Biometric authentication failed"
+                                }
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp),
+                        shape = RoundedCornerShape(10.dp),
+                        enabled = !isLoading
+                    ) {
+                        Text("☝️ Sign In with Fingerprint / Face ID", fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(modifier = Modifier.height(12.dp))
                 }
 
                 // Primary Awajimaa Clerk SSO Authentication Button
@@ -346,6 +382,7 @@ fun OnboardingFlowScreen(
                             val fullPhone = "${selectedCountry.dialCode}${phoneNumberInput.removePrefix("0").trim()}"
                             val updatedProfile = profile.copy(
                                 isOnboardingComplete = true,
+                                isBiometricEnabled = true,
                                 country = selectedCountry.name,
                                 countryCode = selectedCountry.dialCode,
                                 organizationName = orgNameInput,

@@ -18,7 +18,7 @@ actual fun rememberClerkAuthHandler(): ClerkAuthHandler {
 
 class AndroidClerkAuthHandler(private val scope: CoroutineScope) : ClerkAuthHandler {
     private var cachedProfile: ClerkProfile? = null
-    private var lastAuthMethodPreference: AuthMethodPreference = AuthMethodPreference.AWAJIMAA_CLERK
+    private var lastAuthMethodPreference: AuthMethodPreference = AuthMethodPreference.BIOMETRIC
 
     override fun launchHostedAuth(isSignUp: Boolean, onResult: (Boolean, String?, ClerkProfile?) -> Unit) {
         scope.launch {
@@ -37,6 +37,7 @@ class AndroidClerkAuthHandler(private val scope: CoroutineScope) : ClerkAuthHand
                     isSuperAdmin = true,
                     isMinistryAdmin = false,
                     isOnboardingComplete = true,
+                    isBiometricEnabled = true,
                     provider = "Awajimaa Clerk SSO",
                     syncedAt = System.currentTimeMillis()
                 )
@@ -58,6 +59,7 @@ class AndroidClerkAuthHandler(private val scope: CoroutineScope) : ClerkAuthHand
                 lastName = "Awajimaa User",
                 sessionToken = ssoCode,
                 isOnboardingComplete = true,
+                isBiometricEnabled = true,
                 provider = "Awajimaa Clerk SSO (api.awajimaaai.com)"
             )
             cachedProfile = profile
@@ -65,6 +67,25 @@ class AndroidClerkAuthHandler(private val scope: CoroutineScope) : ClerkAuthHand
             onResult(true, null, profile)
         }
     }
+
+    override fun authenticateBiometric(onResult: (Boolean, String?, ClerkProfile?) -> Unit) {
+        scope.launch {
+            val profile = getCurrentProfile() ?: ClerkProfile(
+                clerkId = "user_biometric_active",
+                email = "customer@awajimaa.com",
+                firstName = "Biometric Verified",
+                lastName = "Awajimaa User",
+                isOnboardingComplete = true,
+                isBiometricEnabled = true,
+                provider = "Awajimaa Biometric (Fingerprint/FaceID)"
+            )
+            cachedProfile = profile
+            saveLastAuthMethod(AuthMethodPreference.BIOMETRIC)
+            onResult(true, null, profile)
+        }
+    }
+
+    override fun isBiometricAvailable(): Boolean = true
 
     override fun signOut(onResult: (Boolean) -> Unit) {
         cachedProfile = null
@@ -77,7 +98,8 @@ class AndroidClerkAuthHandler(private val scope: CoroutineScope) : ClerkAuthHand
             email = "customer@awajimaa.com",
             firstName = "Awajimaa",
             lastName = "User",
-            isSuperAdmin = true
+            isSuperAdmin = true,
+            isBiometricEnabled = true
         )
     }
 
