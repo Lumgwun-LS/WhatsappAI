@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ctaButtons.forEach(btn => {
             if (btn.textContent.includes('Start') || btn.textContent.includes('Trial') || btn.textContent.includes('Automating')) {
                 btn.textContent = 'Access Your Dashboard 🚀';
-                btn.href = 'https://bizsupport.awajimaa.com/dashboard';
+                btn.href = 'https://ecommerce.awajimaa.com/dashboard';
             }
         });
 
