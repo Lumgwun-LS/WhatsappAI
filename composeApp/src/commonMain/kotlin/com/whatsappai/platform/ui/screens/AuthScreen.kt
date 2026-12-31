@@ -1,6 +1,7 @@
 package com.whatsappai.platform.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -10,10 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.whatsappai.platform.auth.AuthMethodPreference
-import com.whatsappai.platform.auth.ClerkProfile
-import com.whatsappai.platform.auth.OnboardingState
-import com.whatsappai.platform.auth.rememberClerkAuthHandler
+import com.whatsappai.platform.auth.*
 
 @Composable
 fun AuthScreen(
@@ -122,7 +120,7 @@ fun AuthScreen(
                             isLoading = false
                             if (success && profile != null) {
                                 clerkAuthHandler.saveLastAuthMethod(AuthMethodPreference.AWAJIMAA_CLERK)
-                                if (profile.isOnboardingComplete) {
+                                if (profile.isOnboardingComplete && !profile.organizationName.isNullOrBlank()) {
                                     onAuthenticated(profile)
                                 } else {
                                     onboardingState = OnboardingState(step = 1, verifiedClerkProfile = profile)
@@ -171,7 +169,7 @@ fun AuthScreen(
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
-                Divider()
+                HorizontalDivider()
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
@@ -198,8 +196,13 @@ fun OnboardingFlowScreen(
     var step by remember { mutableStateOf(state.step) }
     val profile = state.verifiedClerkProfile ?: ClerkProfile(email = "user@awajimaa.com", firstName = "Awajimaa", lastName = "User")
     
-    var orgNameInput by remember { mutableStateOf("${profile.firstName}'s Business") }
-    var phoneInput by remember { mutableStateOf(profile.phone ?: "+2348012345678") }
+    // World Countries list with auto-detected country at top
+    val countryList = remember { defaultWorldCountries }
+    var selectedCountry by remember { mutableStateOf(countryList.first { it.isAutoDetected }) }
+    var isCountryDropdownExpanded by remember { mutableStateOf(false) }
+
+    var orgNameInput by remember { mutableStateOf("${profile.firstName ?: "My"}'s Organization") }
+    var phoneNumberInput by remember { mutableStateOf("") }
 
     Box(
         modifier = Modifier
@@ -209,7 +212,7 @@ fun OnboardingFlowScreen(
     ) {
         Card(
             modifier = Modifier
-                .width(480.dp)
+                .width(520.dp)
                 .padding(24.dp),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -226,7 +229,7 @@ fun OnboardingFlowScreen(
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "Step $step of 2 — Complete your Une AI Platform Setup",
+                    text = "Step $step of 2 — Complete your Organization & Phone Setup",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold,
@@ -234,7 +237,7 @@ fun OnboardingFlowScreen(
                 )
 
                 if (step == 1) {
-                    Text("Verified Clerk Profile (Auto-prefilled):", fontWeight = FontWeight.SemiBold, modifier = Modifier.align(Alignment.Start))
+                    Text("Verified Awajimaa Account (Clerk SSO):", fontWeight = FontWeight.SemiBold, modifier = Modifier.align(Alignment.Start))
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = profile.email ?: "",
@@ -256,33 +259,104 @@ fun OnboardingFlowScreen(
                         onClick = { step = 2 },
                         modifier = Modifier.fillMaxWidth().height(48.dp)
                     ) {
-                        Text("Continue to Organization Setup")
+                        Text("Continue to Organization & Phone Details")
                     }
                 } else {
-                    Text("Setup Organization & Official WhatsApp Number:", fontWeight = FontWeight.SemiBold, modifier = Modifier.align(Alignment.Start))
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Text("Select Country & Organization Details:", fontWeight = FontWeight.SemiBold, modifier = Modifier.align(Alignment.Start))
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // World Country Dropdown Selection
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        OutlinedTextField(
+                            value = "${selectedCountry.flagEmoji} ${selectedCountry.name} (${selectedCountry.dialCode})${if (selectedCountry.isAutoDetected) " • Auto-Detected" else ""}",
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text("Select Country") },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { isCountryDropdownExpanded = true }
+                        )
+
+                        DropdownMenu(
+                            expanded = isCountryDropdownExpanded,
+                            onDismissRequest = { isCountryDropdownExpanded = false },
+                            modifier = Modifier.width(440.dp)
+                        ) {
+                            countryList.forEach { country ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Text("${country.flagEmoji} ${country.name} (${country.dialCode})")
+                                            if (country.isAutoDetected) {
+                                                Surface(
+                                                    color = MaterialTheme.colorScheme.primaryContainer,
+                                                    shape = RoundedCornerShape(4.dp)
+                                                ) {
+                                                    Text(
+                                                        text = "Auto-Detected",
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    },
+                                    onClick = {
+                                        selectedCountry = country
+                                        isCountryDropdownExpanded = false
+                                    }
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // Phone Number Input with Auto-Filled Country Dial Code
+                    OutlinedTextField(
+                        value = phoneNumberInput,
+                        onValueChange = { phoneNumberInput = it },
+                        label = { Text("Phone Number") },
+                        prefix = { Text("${selectedCountry.dialCode} ") },
+                        placeholder = { Text("8012345678") },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // Organization Name Input
                     OutlinedTextField(
                         value = orgNameInput,
                         onValueChange = { orgNameInput = it },
                         label = { Text("Organization Name") },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true
                     )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    OutlinedTextField(
-                        value = phoneInput,
-                        onValueChange = { phoneInput = it },
-                        label = { Text("Official Business WhatsApp Number") },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Spacer(modifier = Modifier.height(20.dp))
+
+                    Spacer(modifier = Modifier.height(24.dp))
+
                     Button(
                         onClick = {
-                            val updatedProfile = profile.copy(isOnboardingComplete = true, phone = phoneInput)
+                            val fullPhone = "${selectedCountry.dialCode}${phoneNumberInput.removePrefix("0").trim()}"
+                            val updatedProfile = profile.copy(
+                                isOnboardingComplete = true,
+                                country = selectedCountry.name,
+                                countryCode = selectedCountry.dialCode,
+                                organizationName = orgNameInput,
+                                phone = fullPhone
+                            )
                             onComplete(updatedProfile)
                         },
-                        modifier = Modifier.fillMaxWidth().height(48.dp)
+                        modifier = Modifier.fillMaxWidth().height(50.dp),
+                        shape = RoundedCornerShape(10.dp)
                     ) {
-                        Text("Launch Une AI Dashboard 🚀", fontWeight = FontWeight.Bold)
+                        Text("Complete Setup & Launch Dashboard 🚀", fontWeight = FontWeight.Bold)
                     }
                 }
             }
