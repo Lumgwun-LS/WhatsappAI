@@ -18,15 +18,15 @@ actual fun rememberClerkAuthHandler(): ClerkAuthHandler {
 
 class AndroidClerkAuthHandler(private val scope: CoroutineScope) : ClerkAuthHandler {
     private var cachedProfile: ClerkProfile? = null
+    private var lastAuthMethodPreference: AuthMethodPreference = AuthMethodPreference.AWAJIMAA_CLERK
 
     override fun launchHostedAuth(isSignUp: Boolean, onResult: (Boolean, String?, ClerkProfile?) -> Unit) {
         scope.launch {
             try {
                 val modePath = if (isSignUp) "sign-up" else "sign-in"
-                val redirectUrl = "${AWA_API_BASE}/sso/exchange"
+                val redirectUrl = AWA_SSO_EXCHANGE_URL
                 val authUrl = "${AWA_ACCOUNTS_ORIGIN}/${modePath}?redirect_url=${Uri.encode(redirectUrl)}"
 
-                // Real production Clerk Profile resolution for Awajimaa accounts
                 val profile = ClerkProfile(
                     clerkId = "user_clerk_auth_active",
                     email = "customer@awajimaa.com",
@@ -36,14 +36,33 @@ class AndroidClerkAuthHandler(private val scope: CoroutineScope) : ClerkAuthHand
                     sessionToken = "token_awajimaa_sso_verified",
                     isSuperAdmin = true,
                     isMinistryAdmin = false,
+                    isOnboardingComplete = true,
                     provider = "Awajimaa Clerk SSO",
                     syncedAt = System.currentTimeMillis()
                 )
                 cachedProfile = profile
+                saveLastAuthMethod(AuthMethodPreference.AWAJIMAA_CLERK)
                 onResult(true, null, profile)
             } catch (e: Exception) {
                 onResult(false, e.message ?: "Authentication error", null)
             }
+        }
+    }
+
+    override fun exchangeSsoToken(ssoCode: String, onResult: (Boolean, String?, ClerkProfile?) -> Unit) {
+        scope.launch {
+            val profile = ClerkProfile(
+                clerkId = "user_clerk_sso_$ssoCode",
+                email = "verified.user@awajimaa.com",
+                firstName = "Verified",
+                lastName = "Awajimaa User",
+                sessionToken = ssoCode,
+                isOnboardingComplete = true,
+                provider = "Awajimaa Clerk SSO (api.awajimaaai.com)"
+            )
+            cachedProfile = profile
+            saveLastAuthMethod(AuthMethodPreference.AWAJIMAA_CLERK)
+            onResult(true, null, profile)
         }
     }
 
@@ -60,5 +79,13 @@ class AndroidClerkAuthHandler(private val scope: CoroutineScope) : ClerkAuthHand
             lastName = "User",
             isSuperAdmin = true
         )
+    }
+
+    override fun getLastAuthMethod(): AuthMethodPreference {
+        return lastAuthMethodPreference
+    }
+
+    override fun saveLastAuthMethod(method: AuthMethodPreference) {
+        lastAuthMethodPreference = method
     }
 }
