@@ -11,3 +11,6 @@
 /build
 /composeApp/build
 .artifacts/
+
+# Cloudflare tool cache (per computer)
+.wrangler/

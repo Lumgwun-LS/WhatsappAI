@@ -1,4 +1,4 @@
-/* Full-Width Ultra-Responsive Styling & Animations for Biz Support AI */
+/* Full-Width Robust & Vibrant Styling for Biz Support AI */
 :root {
     --primary: #1877F2;
     --primary-dark: #0d5cb6;
@@ -43,51 +43,10 @@ body {
 .text-center { text-align: center; }
 .text-left { text-align: left; }
 .mt-30 { margin-top: 30px; }
+.mt-40 { margin-top: 40px; }
 .alt-bg { background-color: var(--light-bg); }
 
-/* ==========================================================================
-   DYNAMIC KEYFRAME ANIMATIONS (Zoom In, Bounce In Left/Right/Top/Bottom)
-   ========================================================================== */
-
-/* 1. Zoom In */
-@keyframes zoomIn {
-    0% { opacity: 0; transform: scale(0.7); }
-    100% { opacity: 1; transform: scale(1); }
-}
-
-/* 2. Bounce In Left */
-@keyframes bounceInLeft {
-    0% { opacity: 0; transform: translateX(-120px); }
-    60% { opacity: 1; transform: translateX(15px); }
-    80% { transform: translateX(-5px); }
-    100% { opacity: 1; transform: translateX(0); }
-}
-
-/* 3. Bounce In Right */
-@keyframes bounceInRight {
-    0% { opacity: 0; transform: translateX(120px); }
-    60% { opacity: 1; transform: translateX(-15px); }
-    80% { transform: translateX(5px); }
-    100% { opacity: 1; transform: translateX(0); }
-}
-
-/* 4. Bounce In Top */
-@keyframes bounceInTop {
-    0% { opacity: 0; transform: translateY(-90px); }
-    60% { opacity: 1; transform: translateY(12px); }
-    80% { transform: translateY(-4px); }
-    100% { opacity: 1; transform: translateY(0); }
-}
-
-/* 5. Bounce In Bottom */
-@keyframes bounceInBottom {
-    0% { opacity: 0; transform: translateY(90px); }
-    60% { opacity: 1; transform: translateY(-12px); }
-    80% { transform: translateY(4px); }
-    100% { opacity: 1; transform: translateY(0); }
-}
-
-/* Subtle Continuous Float & Pulse */
+/* Continuous Ambient Float Animation */
 @keyframes softFloat {
     0% { transform: translateY(0px); }
     50% { transform: translateY(-4px); }
@@ -99,38 +58,6 @@ body {
     70% { box-shadow: 0 0 0 12px rgba(24, 119, 242, 0); }
     100% { box-shadow: 0 0 0 0 rgba(24, 119, 242, 0); }
 }
-
-/* Scroll Reveal Triggers */
-/* Hidden only once app.js is running, so content still shows if the script fails */
-.anim-ready .anim-trigger:not(.anim-active) {
-    opacity: 0;
-}
-
-.anim-trigger.anim-active.anim-zoom {
-    animation: zoomIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) backwards;
-}
-
-.anim-trigger.anim-active.anim-bounce-left {
-    animation: bounceInLeft 0.85s cubic-bezier(0.25, 1, 0.5, 1) backwards;
-}
-
-.anim-trigger.anim-active.anim-bounce-right {
-    animation: bounceInRight 0.85s cubic-bezier(0.25, 1, 0.5, 1) backwards;
-}
-
-.anim-trigger.anim-active.anim-bounce-top {
-    animation: bounceInTop 0.85s cubic-bezier(0.25, 1, 0.5, 1) backwards;
-}
-
-.anim-trigger.anim-active.anim-bounce-bottom {
-    animation: bounceInBottom 0.85s cubic-bezier(0.25, 1, 0.5, 1) backwards;
-}
-
-/* Stagger Delays */
-.delay-1 { animation-delay: 0.1s !important; }
-.delay-2 { animation-delay: 0.2s !important; }
-.delay-3 { animation-delay: 0.3s !important; }
-.delay-4 { animation-delay: 0.4s !important; }
 
 /* Background Glowing Orbs */
 .animated-bg-orb {
@@ -166,7 +93,7 @@ body {
     animation: softFloat 8s infinite ease-in-out;
 }
 
-/* Header Navbar (Always Visible & Sticky) */
+/* Header Navbar (Sticky Top) */
 .navbar {
     position: sticky;
     top: 0;
@@ -354,8 +281,14 @@ body {
 .glass-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
 .glass-card p { font-size: 15px; color: #94A3B8; }
 
-/* Hover Cards */
+/* Hover Cards (Always 100% Visible) */
 .hover-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 32px;
+    opacity: 1 !important;
+    visibility: visible !important;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 .hover-card:hover {
@@ -385,7 +318,7 @@ body {
     background: white;
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
-    padding: 36px;
+    padding: 32px;
 }
 .feature-icon { font-size: 40px; margin-bottom: 20px; }
 .feature-box h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
@@ -421,7 +354,7 @@ body {
     max-width: 85%;
     padding: 16px 20px;
     border-radius: 14px;
-    font-size: 16px;
+    font-size: 15px;
     margin-bottom: 16px;
 }
 .chat-msg.customer { background: white; margin-left: 0; }
@@ -459,7 +392,7 @@ body {
 .faq-item {
     background: white;
     border: 1px solid var(--border-color);
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 22px 30px;
     margin-bottom: 16px;
     transition: border-color 0.2s;
@@ -485,7 +418,7 @@ body {
     position: relative;
     overflow: hidden;
 }
-.cta-banner h2 { font-size: 46px; font-weight: 800; margin-bottom: 16px; }
+.cta-banner h2 { font-size: 42px; font-weight: 800; margin-bottom: 16px; }
 .cta-banner p { font-size: 22px; opacity: 0.9; margin-bottom: 38px; }
 .cta-buttons { display: flex; justify-content: center; gap: 18px; }
 .btn-light { background: white; color: var(--primary); }
@@ -532,8 +465,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .anim-ready .anim-trigger:not(.anim-active) { opacity: 1; }
-    .anim-trigger.anim-trigger.anim-trigger.anim-trigger, .float-animation { animation: none; }
+    .float-animation { animation: none; }
 }
 
 .soon-badge {
